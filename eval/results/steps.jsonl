@@ -1,0 +1,770 @@
+{"step": 0, "cfg": "without dates", "cat": "temporal", "q": "When did Caroline go to the LGBTQ support group?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "multi-hop", "q": "What did Caroline research?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "single-hop", "q": "What did the charity race raise awareness for?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "temporal", "q": "When did Melanie paint a sunrise?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "single-hop", "q": "How does Melanie prioritize self-care?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "single-hop", "q": "What are Caroline's plans for the summer?", "ok": false, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "multi-hop", "q": "What is Caroline's identity?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "single-hop", "q": "What type of individuals does the adoption agency Caroline is considering support?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "single-hop", "q": "What did Melanie realize after the charity race?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "single-hop", "q": "Why did Caroline choose the adoption agency?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "open-domain", "q": "What fields would Caroline be likely to pursue in her educaton?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "multi-hop", "q": "What is Caroline's relationship status?", "ok": false, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "temporal", "q": "When did Melanie run a charity race?", "ok": false, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "single-hop", "q": "What is Caroline excited about in the adoption process?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "single-hop", "q": "What does Melanie think about Caroline's decision to adopt?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "temporal", "q": "When is Melanie planning on going camping?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "single-hop", "q": "What does Caroline's necklace symbolize?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "single-hop", "q": "What country is Caroline's grandma from?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "single-hop", "q": "How long have Mel and her husband been married?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "multi-hop", "q": "Where did Caroline move from 4 years ago?", "ok": false, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "single-hop", "q": "What was grandma's gift to Caroline?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "single-hop", "q": "What did Melanie and her family do while camping?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "temporal", "q": "When did Caroline meet up with her friends, family, and mentors?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "multi-hop", "q": "What career path has Caroline decided to persue?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "open-domain", "q": "Would Caroline still want to pursue counseling as a career if she hadn't received support growing up?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "single-hop", "q": "What kind of counseling and mental health services is Caroline interested in pursuing?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "single-hop", "q": "What is Melanie's hand-painted bowl a reminder of?", "ok": false, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "multi-hop", "q": "What activities does Melanie partake in?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "single-hop", "q": "What workshop did Caroline attend recently?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "single-hop", "q": "What was discussed in the LGBTQ+ counseling workshop?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "temporal", "q": "How long has Caroline had her current group of friends for?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "temporal", "q": "When did Caroline give a speech at a school?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "single-hop", "q": "What motivated Caroline to pursue counseling?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "multi-hop", "q": "Where has Melanie camped?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "temporal", "q": "How long ago was Caroline's 18th birthday?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "single-hop", "q": "What kind of place does Caroline want to create for people?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "single-hop", "q": "Did Melanie make the black and white bowl in the photo?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "single-hop", "q": "What kind of books does Caroline have in her library?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "temporal", "q": "When did Melanie sign up for a pottery class?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "single-hop", "q": "What was Melanie's favorite book from her childhood?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "single-hop", "q": "What did Caroline take away from the book \"Becoming Nicole\"?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "single-hop", "q": "What book did Caroline recommend to Melanie?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "single-hop", "q": "What are the new shoes that Melanie got used for?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "open-domain", "q": "Would Caroline likely have Dr. Seuss books on her bookshelf?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "temporal", "q": "When is Caroline going to the transgender conference?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "single-hop", "q": "What is Melanie's reason for getting into running?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "multi-hop", "q": "What books has Melanie read?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "multi-hop", "q": "What do Melanie's kids like?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "single-hop", "q": "What does Melanie say running has been great for?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "single-hop", "q": "What did Mel and her kids make during the pottery workshop?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "temporal", "q": "When did Melanie go to the museum?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "multi-hop", "q": "What does Melanie do to destress?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "single-hop", "q": "What creative project do Mel and her kids do together besides pottery?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "temporal", "q": "When did Caroline have a picnic?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "single-hop", "q": "What did Caroline see at the council meeting for adoption?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "single-hop", "q": "What kind of pot did Mel and her kids make with clay?", "ok": false, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "multi-hop", "q": "What LGBTQ+ events has Caroline participated in?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "single-hop", "q": "What did Mel and her kids paint in their latest project in July 2023?", "ok": false, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "single-hop", "q": "What do sunflowers represent according to Caroline?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "temporal", "q": "When did Caroline go to the LGBTQ conference?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "open-domain", "q": "Would Caroline pursue writing as a career option?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "multi-hop", "q": "What events has Caroline participated in to help children?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "single-hop", "q": "Why are flowers important to Melanie?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "single-hop", "q": "What did Melanie and her family see during their camping trip last year?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "single-hop", "q": "How often does Melanie go to the beach with her kids?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "single-hop", "q": "What inspired Caroline's painting for the art show?", "ok": false, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "temporal", "q": "When did Melanie read the book \"nothing is impossible\"?", "ok": false, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "temporal", "q": "When did Caroline go to the adoption meeting?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "multi-hop", "q": "What did Melanie paint recently?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "single-hop", "q": "Who performed at the concert at Melanie's daughter's birthday?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "single-hop", "q": "How did Melanie feel while watching the meteor shower?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "single-hop", "q": "Whose birthday did Melanie celebrate recently?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "multi-hop", "q": "What activities has Melanie done with her family?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "temporal", "q": "When did Melanie go to the pottery workshop?", "ok": false, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "single-hop", "q": "Why did Melanie choose to use colors and patterns in her pottery project?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "single-hop", "q": "What pet does Caroline have?", "ok": false, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "single-hop", "q": "What did the charity race raise awareness for?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "temporal", "q": "When did Caroline go to the LGBTQ support group?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "single-hop", "q": "What did Melanie realize after the charity race?", "ok": true, "err": null}
+{"step": 0, "cfg": "without dates", "cat": "open-domain", "q": "Would Melanie be more interested in going to a national park or a theme park?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "single-hop", "q": "How does Melanie prioritize self-care?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "temporal", "q": "When did Melanie paint a sunrise?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "single-hop", "q": "What are Caroline's plans for the summer?", "ok": false, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "single-hop", "q": "What type of individuals does the adoption agency Caroline is considering support?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "multi-hop", "q": "What is Caroline's identity?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "multi-hop", "q": "What did Caroline research?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "single-hop", "q": "Why did Caroline choose the adoption agency?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "open-domain", "q": "What fields would Caroline be likely to pursue in her educaton?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "single-hop", "q": "What is Caroline excited about in the adoption process?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "temporal", "q": "When did Melanie run a charity race?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "single-hop", "q": "How long have Mel and her husband been married?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "single-hop", "q": "What does Melanie think about Caroline's decision to adopt?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "multi-hop", "q": "What is Caroline's relationship status?", "ok": false, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "single-hop", "q": "What does Caroline's necklace symbolize?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "temporal", "q": "When is Melanie planning on going camping?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "single-hop", "q": "What country is Caroline's grandma from?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "multi-hop", "q": "Where did Caroline move from 4 years ago?", "ok": false, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "single-hop", "q": "What was grandma's gift to Caroline?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "temporal", "q": "When did Caroline give a speech at a school?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "single-hop", "q": "What did Melanie and her family do while camping?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "single-hop", "q": "What is Melanie's hand-painted bowl a reminder of?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "temporal", "q": "When did Caroline meet up with her friends, family, and mentors?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "multi-hop", "q": "What career path has Caroline decided to persue?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "single-hop", "q": "What workshop did Caroline attend recently?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "single-hop", "q": "What was discussed in the LGBTQ+ counseling workshop?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "open-domain", "q": "Would Caroline still want to pursue counseling as a career if she hadn't received support growing up?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "temporal", "q": "How long has Caroline had her current group of friends for?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "multi-hop", "q": "What activities does Melanie partake in?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "single-hop", "q": "What kind of counseling and mental health services is Caroline interested in pursuing?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "multi-hop", "q": "Where has Melanie camped?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "temporal", "q": "How long ago was Caroline's 18th birthday?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "single-hop", "q": "What kind of place does Caroline want to create for people?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "single-hop", "q": "Did Melanie make the black and white bowl in the photo?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "single-hop", "q": "What motivated Caroline to pursue counseling?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "single-hop", "q": "What kind of books does Caroline have in her library?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "single-hop", "q": "What was Melanie's favorite book from her childhood?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "temporal", "q": "When did Melanie sign up for a pottery class?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "single-hop", "q": "What book did Caroline recommend to Melanie?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "single-hop", "q": "What are the new shoes that Melanie got used for?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "multi-hop", "q": "What do Melanie's kids like?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "single-hop", "q": "What did Caroline take away from the book \"Becoming Nicole\"?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "open-domain", "q": "Would Caroline likely have Dr. Seuss books on her bookshelf?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "multi-hop", "q": "What books has Melanie read?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "single-hop", "q": "What is Melanie's reason for getting into running?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "single-hop", "q": "What did Mel and her kids make during the pottery workshop?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "single-hop", "q": "What does Melanie say running has been great for?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "temporal", "q": "When did Melanie go to the museum?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "multi-hop", "q": "What does Melanie do to destress?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "single-hop", "q": "What kind of pot did Mel and her kids make with clay?", "ok": false, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "single-hop", "q": "What creative project do Mel and her kids do together besides pottery?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "temporal", "q": "When did Caroline have a picnic?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "temporal", "q": "When is Caroline going to the transgender conference?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "single-hop", "q": "What did Mel and her kids paint in their latest project in July 2023?", "ok": false, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "single-hop", "q": "What do sunflowers represent according to Caroline?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "multi-hop", "q": "What LGBTQ+ events has Caroline participated in?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "single-hop", "q": "What did Caroline see at the council meeting for adoption?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "temporal", "q": "When did Caroline go to the LGBTQ conference?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "single-hop", "q": "Why are flowers important to Melanie?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "open-domain", "q": "Would Caroline pursue writing as a career option?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "multi-hop", "q": "What events has Caroline participated in to help children?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "single-hop", "q": "What inspired Caroline's painting for the art show?", "ok": false, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "single-hop", "q": "What did Melanie and her family see during their camping trip last year?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "single-hop", "q": "How often does Melanie go to the beach with her kids?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "multi-hop", "q": "What did Melanie paint recently?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "single-hop", "q": "Whose birthday did Melanie celebrate recently?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "single-hop", "q": "How did Melanie feel while watching the meteor shower?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "temporal", "q": "When did Melanie read the book \"nothing is impossible\"?", "ok": false, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "temporal", "q": "When did Caroline go to the adoption meeting?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "temporal", "q": "When did Melanie go to the pottery workshop?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "multi-hop", "q": "What activities has Melanie done with her family?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "single-hop", "q": "Why did Melanie choose to use colors and patterns in her pottery project?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "single-hop", "q": "Who performed at the concert at Melanie's daughter's birthday?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "open-domain", "q": "Would Melanie be more interested in going to a national park or a theme park?", "ok": true, "err": null}
+{"step": 0, "cfg": "with dates", "cat": "single-hop", "q": "What pet does Caroline have?", "ok": false, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "single-hop", "q": "Where did Oliver hide his bone once?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "temporal", "q": "When did Melanie go camping in June?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "single-hop", "q": "What did Caroline make for a local church?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "single-hop", "q": "What pets does Melanie have?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "multi-hop", "q": "In what ways is Caroline participating in the LGBTQ community?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "single-hop", "q": "What activity did Caroline used to do with her dad?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "temporal", "q": "When did Caroline go to a pride parade during the summer?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "single-hop", "q": "Which song motivates Caroline to be courageous?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "multi-hop", "q": "How many times has Melanie gone to the beach in 2023?", "ok": false, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "single-hop", "q": "Which  classical musicians does Melanie enjoy listening to?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "temporal", "q": "When did Melanie go camping in July?", "ok": false, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "single-hop", "q": "Who is Melanie a fan of in terms of modern music?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "single-hop", "q": "How long has Melanie been creating art?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "multi-hop", "q": "What kind of art does Caroline make?", "ok": false, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "temporal", "q": "When did Caroline join a mentorship program?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "single-hop", "q": "What did Caroline find in her neighborhood during her walk?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "open-domain", "q": "What would Caroline's political leaning likely be?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "multi-hop", "q": "Who supports Caroline when she has a negative experience?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "single-hop", "q": "What precautionary sign did Melanie see at the café?", "ok": false, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "single-hop", "q": "What setback did Melanie face in October 2023?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "single-hop", "q": "What advice does Caroline give for getting started with adoption?", "ok": false, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "single-hop", "q": "What does Melanie do to keep herself busy during her pottery break?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "temporal", "q": "When did Caroline join a new activist group?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "single-hop", "q": "What painting did Melanie show to Caroline on October 13, 2023?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "multi-hop", "q": "What types of pottery have Melanie and her kids made?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "temporal", "q": "When is Melanie's daughter's birthday?", "ok": false, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "single-hop", "q": "What kind of painting did Caroline share with Melanie on October 13, 2023?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "single-hop", "q": "What was the poetry reading that Caroline attended about?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "single-hop", "q": "What did the posters at the poetry reading say?", "ok": false, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "multi-hop", "q": "What has Melanie painted?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "single-hop", "q": "What does Caroline's drawing symbolize for her?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "single-hop", "q": "What happened to Melanie's son on their road trip?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "temporal", "q": "When did Caroline attend a pride parade in August?", "ok": false, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "multi-hop", "q": "What are Melanie's pets' names?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "single-hop", "q": "How do Melanie and Caroline describe their journey through life together?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "open-domain", "q": "Would Caroline be considered religious?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "temporal", "q": "When did Caroline and Melanie go to a pride fesetival together?", "ok": false, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "temporal", "q": "When did Caroline apply to adoption agencies?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "single-hop", "q": "How did Melanie's son handle the accident?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "multi-hop", "q": "What subject have Caroline and Melanie both painted?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "single-hop", "q": "How did Melanie feel about her family after the accident?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "single-hop", "q": "How did Melanie's children handle the accident?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "single-hop", "q": "How did Melanie feel after the accident?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "temporal", "q": "When did Caroline draw a self-portrait?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "single-hop", "q": "What was Melanie's reaction to her children enjoying the Grand Canyon?", "ok": false, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "single-hop", "q": "What do Melanie's family give her?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "multi-hop", "q": "What symbols are important to Caroline?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "single-hop", "q": "How did Melanie feel about her family supporting her?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "single-hop", "q": "What did Melanie do after the road trip to relax?", "ok": false, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "multi-hop", "q": "What instruments does Melanie play?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "temporal", "q": "When did Caroline encounter people on a hike and have a negative experience?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "single-hop", "q": "How do Jon and Gina both like to destress?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "single-hop", "q": "Why did Jon decide to start his dance studio?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "open-domain", "q": "Would Melanie likely enjoy the song \"The Four Seasons\" by Vivaldi?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "temporal", "q": "When did Melanie make a plate in pottery class?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "single-hop", "q": "What is Jon's favorite style of dance?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "multi-hop", "q": "What musical artists/bands has Melanie seen?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "single-hop", "q": "What was Gina's favorite dancing memory?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "single-hop", "q": "What kind of dance piece did Gina's team perform to win first place?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "temporal", "q": "When did Melanie go to the park?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "single-hop", "q": "What is Gina's favorite style of dance?", "ok": false, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "temporal", "q": "When is Caroline's youth center putting on a talent show?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "single-hop", "q": "What do the dancers in the photo represent?", "ok": false, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "open-domain", "q": "What personality traits might Melanie say Caroline has?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "single-hop", "q": "What does Gina say about the dancers in the photo?", "ok": false, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "single-hop", "q": "What is Jon's attitude towards being part of the dance festival?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "multi-hop", "q": "What are some changes Caroline has faced during her transition journey?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "single-hop", "q": "What kind of flooring is Jon looking for in his dance studio?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "multi-hop", "q": "What does Melanie do with her family on hikes?", "ok": false, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "temporal", "q": "When did Caroline go biking with friends?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "single-hop", "q": "What did Gina design for her store?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "single-hop", "q": "What did Gina want her customers to feel in her store?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "single-hop", "q": "What did Gina find for her clothing store on 1 February, 2023?", "ok": false, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "temporal", "q": "How long has Melanie been practicing art?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "multi-hop", "q": "What transgender-specific events has Caroline attended?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "single-hop", "q": "What did Jon say about Gina's progress with her store?", "ok": true, "err": null}
+{"step": 1, "cfg": "without dates", "cat": "single-hop", "q": "What made Gina choose the furniture and decor for her store?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "single-hop", "q": "Where did Oliver hide his bone once?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "single-hop", "q": "What pets does Melanie have?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "temporal", "q": "When did Melanie go camping in June?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "single-hop", "q": "What activity did Caroline used to do with her dad?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "multi-hop", "q": "In what ways is Caroline participating in the LGBTQ community?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "temporal", "q": "When did Caroline go to a pride parade during the summer?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "single-hop", "q": "Which song motivates Caroline to be courageous?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "multi-hop", "q": "How many times has Melanie gone to the beach in 2023?", "ok": false, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "single-hop", "q": "What did Caroline find in her neighborhood during her walk?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "temporal", "q": "When did Melanie go camping in July?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "single-hop", "q": "What did Caroline make for a local church?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "single-hop", "q": "Who is Melanie a fan of in terms of modern music?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "single-hop", "q": "Which  classical musicians does Melanie enjoy listening to?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "multi-hop", "q": "What kind of art does Caroline make?", "ok": false, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "single-hop", "q": "How long has Melanie been creating art?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "temporal", "q": "When did Caroline join a mentorship program?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "multi-hop", "q": "Who supports Caroline when she has a negative experience?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "open-domain", "q": "What would Caroline's political leaning likely be?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "single-hop", "q": "What precautionary sign did Melanie see at the café?", "ok": false, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "temporal", "q": "When did Caroline join a new activist group?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "single-hop", "q": "What advice does Caroline give for getting started with adoption?", "ok": false, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "single-hop", "q": "What setback did Melanie face in October 2023?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "single-hop", "q": "What does Melanie do to keep herself busy during her pottery break?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "single-hop", "q": "What painting did Melanie show to Caroline on October 13, 2023?", "ok": false, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "temporal", "q": "When is Melanie's daughter's birthday?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "single-hop", "q": "What was the poetry reading that Caroline attended about?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "multi-hop", "q": "What types of pottery have Melanie and her kids made?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "single-hop", "q": "What kind of painting did Caroline share with Melanie on October 13, 2023?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "temporal", "q": "When did Caroline attend a pride parade in August?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "multi-hop", "q": "What has Melanie painted?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "single-hop", "q": "What did the posters at the poetry reading say?", "ok": false, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "single-hop", "q": "What does Caroline's drawing symbolize for her?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "single-hop", "q": "What happened to Melanie's son on their road trip?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "multi-hop", "q": "What are Melanie's pets' names?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "single-hop", "q": "How do Melanie and Caroline describe their journey through life together?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "open-domain", "q": "Would Caroline be considered religious?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "single-hop", "q": "How did Melanie's son handle the accident?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "temporal", "q": "When did Caroline and Melanie go to a pride fesetival together?", "ok": false, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "single-hop", "q": "How did Melanie feel about her family after the accident?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "multi-hop", "q": "What subject have Caroline and Melanie both painted?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "single-hop", "q": "How did Melanie's children handle the accident?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "temporal", "q": "When did Caroline apply to adoption agencies?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "single-hop", "q": "What was Melanie's reaction to her children enjoying the Grand Canyon?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "temporal", "q": "When did Caroline draw a self-portrait?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "single-hop", "q": "How did Melanie feel after the accident?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "multi-hop", "q": "What symbols are important to Caroline?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "single-hop", "q": "How did Melanie feel about her family supporting her?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "single-hop", "q": "What do Melanie's family give her?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "single-hop", "q": "What did Melanie do after the road trip to relax?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "temporal", "q": "When did Caroline encounter people on a hike and have a negative experience?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "multi-hop", "q": "What instruments does Melanie play?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "single-hop", "q": "How do Jon and Gina both like to destress?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "open-domain", "q": "Would Melanie likely enjoy the song \"The Four Seasons\" by Vivaldi?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "temporal", "q": "When did Melanie make a plate in pottery class?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "single-hop", "q": "Why did Jon decide to start his dance studio?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "single-hop", "q": "What is Gina's favorite style of dance?", "ok": false, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "single-hop", "q": "What is Jon's favorite style of dance?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "single-hop", "q": "What was Gina's favorite dancing memory?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "single-hop", "q": "What kind of dance piece did Gina's team perform to win first place?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "temporal", "q": "When did Melanie go to the park?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "multi-hop", "q": "What musical artists/bands has Melanie seen?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "temporal", "q": "When is Caroline's youth center putting on a talent show?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "single-hop", "q": "What does Gina say about the dancers in the photo?", "ok": false, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "single-hop", "q": "What do the dancers in the photo represent?", "ok": false, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "single-hop", "q": "What kind of flooring is Jon looking for in his dance studio?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "single-hop", "q": "What is Jon's attitude towards being part of the dance festival?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "open-domain", "q": "What personality traits might Melanie say Caroline has?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "multi-hop", "q": "What does Melanie do with her family on hikes?", "ok": false, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "multi-hop", "q": "What are some changes Caroline has faced during her transition journey?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "temporal", "q": "When did Caroline go biking with friends?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "single-hop", "q": "What did Gina find for her clothing store on 1 February, 2023?", "ok": false, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "multi-hop", "q": "What transgender-specific events has Caroline attended?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "single-hop", "q": "What did Gina want her customers to feel in her store?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "single-hop", "q": "What did Gina design for her store?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "temporal", "q": "How long has Melanie been practicing art?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "single-hop", "q": "What did Jon say about Gina's progress with her store?", "ok": true, "err": null}
+{"step": 1, "cfg": "with dates", "cat": "single-hop", "q": "What made Gina choose the furniture and decor for her store?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "multi-hop", "q": "What book did Melanie read from Caroline's suggestion?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "single-hop", "q": "How is Gina's store doing?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "single-hop", "q": "What did Jon say about creating a special experience for customers?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "single-hop", "q": "What did Gina say about creating an experience for her customers?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "temporal", "q": "When did Melanie's friend adopt a child?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "open-domain", "q": "Would Melanie go on another roadtrip soon?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "single-hop", "q": "What does Gina's tattoo symbolize?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "multi-hop", "q": "How many children does Melanie have?", "ok": false, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "temporal", "q": "When did Melanie get hurt?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "single-hop", "q": "What did Jon and Gina compare their entrepreneurial journeys to?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "single-hop", "q": "What advice does Gina give to Jon about running a successful business?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "temporal", "q": "When did Melanie's family go on a roadtrip?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "single-hop", "q": "Why did Gina combine her clothing business with dance?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "multi-hop", "q": "When did Melanie go on a hike after the roadtrip?", "ok": false, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "multi-hop", "q": "What items has Melanie bought?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "temporal", "q": "When did Caroline pass the adoption interview?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "single-hop", "q": "Why did Jon shut down his bank account?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "single-hop", "q": "What does Jon's dance make him?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "single-hop", "q": "What did Gina receive from a dance contest?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "temporal", "q": "When did Melanie buy the figurines?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "single-hop", "q": "How does Gina stay confident in her business?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "single-hop", "q": "What kind of professional experience did Gina get accepted for on May 23, 2023?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "multi-hop", "q": "What do Jon and Gina both have in common?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "single-hop", "q": "Where is Gina's fashion internship?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "open-domain", "q": "Would Caroline want to move back to her home country soon?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "single-hop", "q": "What is Jon offering to the dancers at his dance studio?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "temporal", "q": "When Jon has lost his job as a banker?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "multi-hop", "q": "What Jon thinks the ideal dance studio should look like?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "single-hop", "q": "How does Jon use the clipboard with a notepad attached to it?", "ok": false, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "single-hop", "q": "What book is Jon currently reading?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "temporal", "q": "When Gina has lost her job at Door Dash?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "single-hop", "q": "What did Jon take a trip to Rome for?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "single-hop", "q": "What does Jon tell Gina he won't do?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "temporal", "q": "When is Jon's group performing at a festival?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "single-hop", "q": "How does Gina describe the studio that Jon has opened?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "multi-hop", "q": "Which city have both Jean and John visited?", "ok": false, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "single-hop", "q": "What is Jon working on opening?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "temporal", "q": "When did Gina launch an ad campaign for her store?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "multi-hop", "q": "Why did Gina decide to start her own clothing store?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "single-hop", "q": "How does Jon feel about the opening night of his dance studio?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "open-domain", "q": "What might John's financial status be?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "temporal", "q": "When was Jon in Paris?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "single-hop", "q": "What does Jon plan to do at the grand opening of his dance studio?", "ok": false, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "single-hop", "q": "How does Gina describe the feeling that dance brings?", "ok": false, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "single-hop", "q": "What did Gina make a limited edition line of?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "temporal", "q": "When did Gina team up with a local artist for some cool designs?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "multi-hop", "q": "Do Jon and Gina start businesses out of what they love?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "single-hop", "q": "What is the general sentiment about the upcoming grand opening?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "single-hop", "q": "According to Gina, what makes Jon a perfect mentor and guide?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "single-hop", "q": "What does Gina say to Jon about the grand opening?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "multi-hop", "q": "How did Gina promote her clothes store?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "single-hop", "q": "What offer does Gina make to Jon regarding social media?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "single-hop", "q": "What is John's main focus in local politics?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "open-domain", "q": "Would John be considered a patriotic person?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "multi-hop", "q": "Which events has Jon participated in to promote his business venture?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "single-hop", "q": "What sparked John's interest in improving education and infrastructure in the community?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "temporal", "q": "When did Gina get her tattoo?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "single-hop", "q": "What plans does Jon have after receiving advice at the networking event?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "single-hop", "q": "How did the extra funding help the school shown in the photo shared by John?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "temporal", "q": "When did Jon start to go to the gym?", "ok": false, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "single-hop", "q": "What type of workout class did Maria start doing in December 2023?", "ok": false, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "multi-hop", "q": "What does Jon's dance studio offer?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "single-hop", "q": "What did Maria donate to a homeless shelter in December 2023?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "single-hop", "q": "What kind of meal did John and his family make together in the photo shared by John?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "temporal", "q": "When did Gina open her online clothing store?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "single-hop", "q": "What kind of online group did John join?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "single-hop", "q": "What kind of activities did John and his mates from the online group do as part of their service efforts?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "multi-hop", "q": "Did Jon and Gina both participate in dance competitions?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "open-domain", "q": "What might John's degree be in?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "temporal", "q": "When did Jon start expanding his studio's social media presence?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "multi-hop", "q": "Which cities has Jon visited?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "single-hop", "q": "Why did Maria sit with the little girl at the shelter event in February 2023?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "temporal", "q": "When did Jon host a dance competition?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "single-hop", "q": "Who inspired Maria to start volunteering?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "single-hop", "q": "What did Jean go through before meeting Maria?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "single-hop", "q": "What activity did John's colleague, Rob, invite him to?", "ok": true, "err": null}
+{"step": 2, "cfg": "without dates", "cat": "single-hop", "q": "Why did John decide to run for office again?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "temporal", "q": "When did Melanie's friend adopt a child?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "single-hop", "q": "What did Gina say about creating an experience for her customers?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "multi-hop", "q": "What book did Melanie read from Caroline's suggestion?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "single-hop", "q": "What did Jon say about creating a special experience for customers?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "single-hop", "q": "How is Gina's store doing?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "temporal", "q": "When did Melanie get hurt?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "single-hop", "q": "What does Gina's tattoo symbolize?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "single-hop", "q": "What did Jon and Gina compare their entrepreneurial journeys to?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "open-domain", "q": "Would Melanie go on another roadtrip soon?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "multi-hop", "q": "How many children does Melanie have?", "ok": false, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "single-hop", "q": "What advice does Gina give to Jon about running a successful business?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "single-hop", "q": "Why did Jon shut down his bank account?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "temporal", "q": "When did Melanie's family go on a roadtrip?", "ok": false, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "multi-hop", "q": "When did Melanie go on a hike after the roadtrip?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "temporal", "q": "When did Caroline pass the adoption interview?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "single-hop", "q": "What did Gina receive from a dance contest?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "single-hop", "q": "Why did Gina combine her clothing business with dance?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "temporal", "q": "When did Melanie buy the figurines?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "single-hop", "q": "How does Gina stay confident in her business?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "single-hop", "q": "What does Jon's dance make him?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "single-hop", "q": "What kind of professional experience did Gina get accepted for on May 23, 2023?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "temporal", "q": "When Jon has lost his job as a banker?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "multi-hop", "q": "What items has Melanie bought?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "single-hop", "q": "Where is Gina's fashion internship?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "multi-hop", "q": "What do Jon and Gina both have in common?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "single-hop", "q": "What book is Jon currently reading?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "open-domain", "q": "Would Caroline want to move back to her home country soon?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "single-hop", "q": "What is Jon offering to the dancers at his dance studio?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "multi-hop", "q": "What Jon thinks the ideal dance studio should look like?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "single-hop", "q": "How does Jon use the clipboard with a notepad attached to it?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "single-hop", "q": "What did Jon take a trip to Rome for?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "single-hop", "q": "What does Jon tell Gina he won't do?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "temporal", "q": "When Gina has lost her job at Door Dash?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "temporal", "q": "When is Jon's group performing at a festival?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "single-hop", "q": "What is Jon working on opening?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "multi-hop", "q": "Which city have both Jean and John visited?", "ok": false, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "single-hop", "q": "How does Gina describe the studio that Jon has opened?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "single-hop", "q": "How does Jon feel about the opening night of his dance studio?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "multi-hop", "q": "Why did Gina decide to start her own clothing store?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "temporal", "q": "When did Gina launch an ad campaign for her store?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "open-domain", "q": "What might John's financial status be?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "single-hop", "q": "What does Jon plan to do at the grand opening of his dance studio?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "temporal", "q": "When was Jon in Paris?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "single-hop", "q": "What does Gina say to Jon about the grand opening?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "multi-hop", "q": "Do Jon and Gina start businesses out of what they love?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "single-hop", "q": "What did Gina make a limited edition line of?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "single-hop", "q": "What is the general sentiment about the upcoming grand opening?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "single-hop", "q": "How does Gina describe the feeling that dance brings?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "single-hop", "q": "According to Gina, what makes Jon a perfect mentor and guide?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "temporal", "q": "When did Gina team up with a local artist for some cool designs?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "multi-hop", "q": "How did Gina promote her clothes store?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "temporal", "q": "When did Gina get her tattoo?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "single-hop", "q": "What offer does Gina make to Jon regarding social media?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "multi-hop", "q": "Which events has Jon participated in to promote his business venture?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "single-hop", "q": "What plans does Jon have after receiving advice at the networking event?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "open-domain", "q": "Would John be considered a patriotic person?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "single-hop", "q": "How did the extra funding help the school shown in the photo shared by John?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "temporal", "q": "When did Jon start to go to the gym?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "single-hop", "q": "What is John's main focus in local politics?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "single-hop", "q": "What type of workout class did Maria start doing in December 2023?", "ok": false, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "multi-hop", "q": "What does Jon's dance studio offer?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "single-hop", "q": "What did Maria donate to a homeless shelter in December 2023?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "single-hop", "q": "What sparked John's interest in improving education and infrastructure in the community?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "single-hop", "q": "What kind of meal did John and his family make together in the photo shared by John?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "multi-hop", "q": "Did Jon and Gina both participate in dance competitions?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "temporal", "q": "When did Gina open her online clothing store?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "single-hop", "q": "What kind of online group did John join?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "single-hop", "q": "What kind of activities did John and his mates from the online group do as part of their service efforts?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "temporal", "q": "When did Jon start expanding his studio's social media presence?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "single-hop", "q": "Why did Maria sit with the little girl at the shelter event in February 2023?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "multi-hop", "q": "Which cities has Jon visited?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "single-hop", "q": "Who inspired Maria to start volunteering?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "open-domain", "q": "What might John's degree be in?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "single-hop", "q": "What did Jean go through before meeting Maria?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "temporal", "q": "When did Jon host a dance competition?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "single-hop", "q": "What activity did John's colleague, Rob, invite him to?", "ok": true, "err": null}
+{"step": 2, "cfg": "with dates", "cat": "single-hop", "q": "Why did John decide to run for office again?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "single-hop", "q": "What is the name of John's one-year-old child?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "temporal", "q": "When did Gina interview for a design internship?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "single-hop", "q": "What did Maria make for her home to remind her of a trip to England?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "multi-hop", "q": "How long did it take for Jon to open his studio?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "temporal", "q": "When did Jon go to a fair to get more exposure for his dance studio?", "ok": false, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "single-hop", "q": "Where did Maria get the idea for the castle shadow box in her home?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "multi-hop", "q": "What martial arts has John done?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "single-hop", "q": "What did John receive a certificate for?", "ok": false, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "single-hop", "q": "How often does John take his kids to the park?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "temporal", "q": "When did Gina get accepted for the design internship?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "open-domain", "q": "Around which US holiday did Maria get into a car accident?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "single-hop", "q": "What did Maria participate in last weekend before April 10, 2023?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "single-hop", "q": "What areas is John particularly interested in for policymaking?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "single-hop", "q": "What event did John volunteer at last weekend?", "ok": false, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "temporal", "q": "When did Jon start reading \"The Lean Startup\"?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "single-hop", "q": "What did John do that put a strain on his wallet?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "multi-hop", "q": "What type of volunteering have John and Maria both done?", "ok": false, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "multi-hop", "q": "Where has Maria made friends?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "single-hop", "q": "Where did John explore on a road trip last year?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "single-hop", "q": "What topic has John been blogging about recently?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "single-hop", "q": "Why did John start blogging about politics and policies?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "single-hop", "q": "What was the focus of John's recent research and writing on his blog?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "single-hop", "q": "How often does John work out with his family?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "temporal", "q": "When did Gina develop a video presentation to teach how to style her fashion pieces? ", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "multi-hop", "q": "What items des John mention having as a child?", "ok": false, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "single-hop", "q": "How has John's fitness improved since starting boot camps with his family?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "multi-hop", "q": "Who gave Maria's family money when she was younger and her family was going through tough times?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "temporal", "q": "When did Jon receive mentorship to promote his venture?", "ok": false, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "single-hop", "q": "What activity did Maria and her mom do together in May 2023?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "temporal", "q": "When was Jon in Rome?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "single-hop", "q": "What kind of food did Maria have on her dinner spread iwth her mother?", "ok": false, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "temporal", "q": "When Jon is planning to open his dance studio?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "single-hop", "q": "What did Maria do to feel closer to a community and her faith?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "single-hop", "q": "Why did Maria join a nearby church recently?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "single-hop", "q": "What did John host for the veterans in May 2023 as part of the project?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "open-domain", "q": "Does John live close to a beach or the mountains?", "ok": false, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "single-hop", "q": "What did John and the veterans do during the small party?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "multi-hop", "q": "What people has Maria met and helped while volunteering?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "temporal", "q": "When did Gina design a limited collection of hoodies?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "multi-hop", "q": "What test has John taken multiple times?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "single-hop", "q": "What event is Maria getting ready for at the shelter on May 25, 2023?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "single-hop", "q": "What emotions did John feel during the small party with the veterans?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "single-hop", "q": "What does Maria need to spread the word about for the fundraiser for the volunteer shelter?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "multi-hop", "q": "What writing classes has Maria taken?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "temporal", "q": "When did Gina start being recognized by fashion editors?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "single-hop", "q": "How long was Max a part of John's family?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "single-hop", "q": "What was the name of the pet that John had to say goodbye to on 3 June, 2023?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "temporal", "q": "When did Jon visit networking events for his store?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "single-hop", "q": "How does John plan to honor the memories of his beloved pet?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "open-domain", "q": "Would John be open to moving to another country?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "temporal", "q": "When did Jon start learning marketing and analytics tools?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "single-hop", "q": "What did Maria say it was like being at the waterfall in Oregon?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "multi-hop", "q": "Who did John go to yoga with?", "ok": false, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "single-hop", "q": "What new activity did Maria start recently, as mentioned on 3 June, 2023?", "ok": false, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "single-hop", "q": "What does Maria say she feels when doing upside-down yoga poses?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "single-hop", "q": "What exciting news did Maria share on 16 June, 2023?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "temporal", "q": "When did Jon and Gina decide to collaborate to create dance content?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "multi-hop", "q": "What damages have happened to John's car?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "single-hop", "q": "What yoga activity has Maria been trying to improve her strength and endurance?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "single-hop", "q": "What important values does John want to teach his kids through adopting a rescue dog?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "multi-hop", "q": "What areas of the U.S. has John been to or is planning to go to?", "ok": false, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "open-domain", "q": "What attributes describe John?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "single-hop", "q": "What was one of the biggest challenges John faced in his journey to becoming assistant manager?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "temporal", "q": "When did Gina mention Shia Labeouf?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "single-hop", "q": "What did John recently get promoted to?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "temporal", "q": "When did Gina go to a dance class with a group of friends?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "single-hop", "q": "How does John describe the support he received during his journey to becoming assistant manager?", "ok": false, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "single-hop", "q": "What kind of event did John and his family attend in June 2023?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "single-hop", "q": "What event did John participate in to show support for veterans' rights?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "single-hop", "q": "Why did Maria need to help her cousin find a new place to live?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "multi-hop", "q": "What European countries has Maria been to?", "ok": false, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "single-hop", "q": "What inspired John to join the marching event for veterans' rights?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "temporal", "q": "Who did Maria have dinner with on May 3, 2023?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "multi-hop", "q": "What desserts has Maria made?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "single-hop", "q": "How often does John get to see sunsets like the one he shared with Maria?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "multi-hop", "q": "What has Maria done to feel closer to her faith?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "single-hop", "q": "What is the name of John's one-year-old child?", "ok": true, "err": null}
+{"step": 3, "cfg": "without dates", "cat": "single-hop", "q": "What natural disaster affected John's old area on 7 July, 2023?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "temporal", "q": "When did Jon go to a fair to get more exposure for his dance studio?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "multi-hop", "q": "How long did it take for Jon to open his studio?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "temporal", "q": "When did Gina interview for a design internship?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "multi-hop", "q": "What martial arts has John done?", "ok": false, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "single-hop", "q": "What did Maria make for her home to remind her of a trip to England?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "single-hop", "q": "How often does John take his kids to the park?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "single-hop", "q": "Where did Maria get the idea for the castle shadow box in her home?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "temporal", "q": "When did Gina get accepted for the design internship?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "single-hop", "q": "What did John receive a certificate for?", "ok": false, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "open-domain", "q": "Around which US holiday did Maria get into a car accident?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "single-hop", "q": "What areas is John particularly interested in for policymaking?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "multi-hop", "q": "What type of volunteering have John and Maria both done?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "single-hop", "q": "What did Maria participate in last weekend before April 10, 2023?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "temporal", "q": "When did Jon start reading \"The Lean Startup\"?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "single-hop", "q": "What did John do that put a strain on his wallet?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "multi-hop", "q": "Where has Maria made friends?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "single-hop", "q": "Where did John explore on a road trip last year?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "single-hop", "q": "What event did John volunteer at last weekend?", "ok": false, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "single-hop", "q": "What topic has John been blogging about recently?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "temporal", "q": "When did Gina develop a video presentation to teach how to style her fashion pieces? ", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "single-hop", "q": "Why did John start blogging about politics and policies?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "multi-hop", "q": "What items des John mention having as a child?", "ok": false, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "single-hop", "q": "What was the focus of John's recent research and writing on his blog?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "single-hop", "q": "How has John's fitness improved since starting boot camps with his family?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "multi-hop", "q": "Who gave Maria's family money when she was younger and her family was going through tough times?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "single-hop", "q": "How often does John work out with his family?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "single-hop", "q": "What activity did Maria and her mom do together in May 2023?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "temporal", "q": "When was Jon in Rome?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "temporal", "q": "When did Jon receive mentorship to promote his venture?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "open-domain", "q": "Does John live close to a beach or the mountains?", "ok": false, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "single-hop", "q": "What did Maria do to feel closer to a community and her faith?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "single-hop", "q": "Why did Maria join a nearby church recently?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "temporal", "q": "When Jon is planning to open his dance studio?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "single-hop", "q": "What kind of food did Maria have on her dinner spread iwth her mother?", "ok": false, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "multi-hop", "q": "What people has Maria met and helped while volunteering?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "single-hop", "q": "What did John and the veterans do during the small party?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "single-hop", "q": "What did John host for the veterans in May 2023 as part of the project?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "temporal", "q": "When did Gina design a limited collection of hoodies?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "multi-hop", "q": "What test has John taken multiple times?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "multi-hop", "q": "What writing classes has Maria taken?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "single-hop", "q": "What emotions did John feel during the small party with the veterans?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "single-hop", "q": "What does Maria need to spread the word about for the fundraiser for the volunteer shelter?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "single-hop", "q": "What event is Maria getting ready for at the shelter on May 25, 2023?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "temporal", "q": "When did Jon visit networking events for his store?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "single-hop", "q": "What was the name of the pet that John had to say goodbye to on 3 June, 2023?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "single-hop", "q": "How long was Max a part of John's family?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "temporal", "q": "When did Gina start being recognized by fashion editors?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "single-hop", "q": "How does John plan to honor the memories of his beloved pet?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "open-domain", "q": "Would John be open to moving to another country?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "multi-hop", "q": "Who did John go to yoga with?", "ok": false, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "temporal", "q": "When did Jon start learning marketing and analytics tools?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "single-hop", "q": "What important values does John want to teach his kids through adopting a rescue dog?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "single-hop", "q": "What did Maria say it was like being at the waterfall in Oregon?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "single-hop", "q": "What new activity did Maria start recently, as mentioned on 3 June, 2023?", "ok": false, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "single-hop", "q": "What does Maria say she feels when doing upside-down yoga poses?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "multi-hop", "q": "What damages have happened to John's car?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "temporal", "q": "When did Jon and Gina decide to collaborate to create dance content?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "single-hop", "q": "What exciting news did Maria share on 16 June, 2023?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "single-hop", "q": "What yoga activity has Maria been trying to improve her strength and endurance?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "temporal", "q": "When did Gina mention Shia Labeouf?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "single-hop", "q": "What did John recently get promoted to?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "single-hop", "q": "What was one of the biggest challenges John faced in his journey to becoming assistant manager?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "open-domain", "q": "What attributes describe John?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "multi-hop", "q": "What areas of the U.S. has John been to or is planning to go to?", "ok": false, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "single-hop", "q": "What kind of event did John and his family attend in June 2023?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "temporal", "q": "When did Gina go to a dance class with a group of friends?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "single-hop", "q": "How does John describe the support he received during his journey to becoming assistant manager?", "ok": false, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "multi-hop", "q": "What desserts has Maria made?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "single-hop", "q": "Why did Maria need to help her cousin find a new place to live?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "single-hop", "q": "What event did John participate in to show support for veterans' rights?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "temporal", "q": "Who did Maria have dinner with on May 3, 2023?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "multi-hop", "q": "What European countries has Maria been to?", "ok": false, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "single-hop", "q": "How often does John get to see sunsets like the one he shared with Maria?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "single-hop", "q": "What inspired John to join the marching event for veterans' rights?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "multi-hop", "q": "What has Maria done to feel closer to her faith?", "ok": true, "err": null}
+{"step": 3, "cfg": "with dates", "cat": "single-hop", "q": "What natural disaster affected John's old area on 7 July, 2023?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "single-hop", "q": "What did Maria plan to do later on the evening of 7 July, 2023?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "single-hop", "q": "How did the flood impact the homes in John's old area?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "single-hop", "q": "What motivated Maria and John to discuss potential solutions for their community on 7 July, 2023?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "temporal", "q": "When did Maria donate her car?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "multi-hop", "q": "What causes does John feel passionate about supporting?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "open-domain", "q": "What job might Maria pursue in the future?", "ok": false, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "single-hop", "q": "What kind of activities did Maria do at the picnic with her church friends?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "temporal", "q": "When did Maria go to the beach?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "temporal", "q": "When did John join the online support group?", "ok": false, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "single-hop", "q": "What does John appreciate about the veteran's hospital visit?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "single-hop", "q": "What did John take away from visiting the veteran's hospital?", "ok": false, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "single-hop", "q": "Why did John feel inspired to join the military after the visit to the hospital?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "single-hop", "q": "In what activity did Maria and her church friends participate in July 2023?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "temporal", "q": "When did Maria meet Jean?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "multi-hop", "q": "What events is Maria planning for the homeless shelter funraiser?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "multi-hop", "q": "What shelters does Maria volunteer at?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "single-hop", "q": "What does John think about trying new classes at the yoga studio?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "single-hop", "q": "What community service did Maria mention that she was involved in on 31 July, 2023?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "single-hop", "q": "Which activity has John done apart from yoga at the studio?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "single-hop", "q": "How did Maria start volunteering at the homeless shelter?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "temporal", "q": "When did Maria's grandmother pass away?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "multi-hop", "q": "What outdoor activities has John done with his colleagues?", "ok": false, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "open-domain", "q": "Is it likely that Nate has friends besides Joanna?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "single-hop", "q": "What did John do the week before August 3, 2023 involving his kids?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "multi-hop", "q": "What types of yoga has Maria practiced?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "single-hop", "q": "How did John describe his kids' reaction at the military memorial?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "temporal", "q": "When did John get his degree?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "single-hop", "q": "Why does Maria think it's important for younger generations to visit military memorials?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "temporal", "q": "When did John take a road trip to the Pacific Northwest?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "single-hop", "q": "What happened to John's job in August 2023?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "temporal", "q": "When did John go to a convention with colleagues?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "single-hop", "q": "What activity did Maria take up with her friends from church in August 2023?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "multi-hop", "q": "What states has Maria vacationed at?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "single-hop", "q": "What does John believe is important for children regarding veterans?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "single-hop", "q": "What did John do to help his community last year in his hometown?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "temporal", "q": "When did John start boot camp with his family?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "single-hop", "q": "Who did John work with to raise awareness and funds for victims of domestic abuse?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "open-domain", "q": "What pets wouldn't cause any discomfort to Joanna?", "ok": false, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "single-hop", "q": "What recognition did Maria receive at the homeless shelter in August 2023?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "multi-hop", "q": "What music events has John attended?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "single-hop", "q": "What cause did the 5K charity run organized by John support?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "single-hop", "q": "What is the name of Maria's puppy she got two weeks before August 11, 2023?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "multi-hop", "q": "What events for veterans has John participated in?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "single-hop", "q": "What activity did John and Max enjoy together last summer?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "single-hop", "q": "How does John describe the camping trip with Max?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "multi-hop", "q": "What are the names of John's children?", "ok": false, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "temporal", "q": "When did John have a party with veterans?", "ok": false, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "single-hop", "q": "Why does John say he feels stuck and questioning his decisions and goals?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "single-hop", "q": "What is the name of Maria's second puppy?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "single-hop", "q": "What is John currently doing as a volunteer in August 2023?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "temporal", "q": "When did John get his dog Max?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "temporal", "q": "When did Maria join a gym?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "single-hop", "q": "How is Maria's new puppy adjusting to its new home?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "open-domain", "q": "What underlying condition might Joanna have based on her allergies?", "ok": false, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "multi-hop", "q": "What area was hit by a flood?", "ok": false, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "single-hop", "q": "What did the donations help John's community acquire on 16 August, 2023?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "single-hop", "q": "What activities does John's family enjoy doing together?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "temporal", "q": "When did Maria get in a car accident?", "ok": false, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "single-hop", "q": "What is one of Joanna's favorite movies?", "ok": false, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "multi-hop", "q": "What activities has Maria done with her church friends?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "single-hop", "q": "What is Nate's favorite movie trilogy?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "single-hop", "q": "What color did Nate choose for his hair?", "ok": false, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "temporal", "q": "When was John's old area hit with a flood?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "single-hop", "q": "What is Nate's favorite book series about?", "ok": false, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "single-hop", "q": "What kind of lighting does Nate's gaming room have?", "ok": false, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "multi-hop", "q": "What exercises has John done?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "single-hop", "q": "What game was the second tournament that Nate won based on?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "single-hop", "q": "What is Joanna's third screenplay about?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "temporal", "q": "When did Maria go hiking with her church friends?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "open-domain", "q": "What nickname does Nate use for Joanna?", "ok": false, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "temporal", "q": "When did John have his first firefighter call-out?", "ok": false, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "single-hop", "q": "What is Nate's favorite video game?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "multi-hop", "q": "What food item did Maria drop off at the homeless shelter?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "single-hop", "q": "What type of movies does Nate enjoy watching the most?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "multi-hop", "q": "Who have written notes of gratitude to Maria?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "single-hop", "q": "What genre is Joanna's first screenplay?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "temporal", "q": "When did Maria donate her car?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "single-hop", "q": "What motivated Maria and John to discuss potential solutions for their community on 7 July, 2023?", "ok": true, "err": null}
+{"step": 4, "cfg": "without dates", "cat": "single-hop", "q": "What did Joanna just finish last Friday on 23 January, 2022?", "ok": false, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "single-hop", "q": "What did Maria plan to do later on the evening of 7 July, 2023?", "ok": false, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "open-domain", "q": "What job might Maria pursue in the future?", "ok": false, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "multi-hop", "q": "What causes does John feel passionate about supporting?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "temporal", "q": "When did John join the online support group?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "single-hop", "q": "What kind of activities did Maria do at the picnic with her church friends?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "single-hop", "q": "How did the flood impact the homes in John's old area?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "temporal", "q": "When did Maria go to the beach?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "single-hop", "q": "What did John take away from visiting the veteran's hospital?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "single-hop", "q": "What does John appreciate about the veteran's hospital visit?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "single-hop", "q": "In what activity did Maria and her church friends participate in July 2023?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "temporal", "q": "When did Maria meet Jean?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "single-hop", "q": "Why did John feel inspired to join the military after the visit to the hospital?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "multi-hop", "q": "What events is Maria planning for the homeless shelter funraiser?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "multi-hop", "q": "What shelters does Maria volunteer at?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "single-hop", "q": "What does John think about trying new classes at the yoga studio?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "single-hop", "q": "Which activity has John done apart from yoga at the studio?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "single-hop", "q": "What community service did Maria mention that she was involved in on 31 July, 2023?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "temporal", "q": "When did Maria's grandmother pass away?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "single-hop", "q": "How did Maria start volunteering at the homeless shelter?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "open-domain", "q": "Is it likely that Nate has friends besides Joanna?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "multi-hop", "q": "What outdoor activities has John done with his colleagues?", "ok": false, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "temporal", "q": "When did John get his degree?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "single-hop", "q": "How did John describe his kids' reaction at the military memorial?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "single-hop", "q": "What did John do the week before August 3, 2023 involving his kids?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "single-hop", "q": "Why does Maria think it's important for younger generations to visit military memorials?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "multi-hop", "q": "What types of yoga has Maria practiced?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "single-hop", "q": "What does John believe is important for children regarding veterans?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "single-hop", "q": "What happened to John's job in August 2023?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "temporal", "q": "When did John take a road trip to the Pacific Northwest?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "multi-hop", "q": "What states has Maria vacationed at?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "temporal", "q": "When did John go to a convention with colleagues?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "single-hop", "q": "What activity did Maria take up with her friends from church in August 2023?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "single-hop", "q": "What did John do to help his community last year in his hometown?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "open-domain", "q": "What pets wouldn't cause any discomfort to Joanna?", "ok": false, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "single-hop", "q": "Who did John work with to raise awareness and funds for victims of domestic abuse?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "multi-hop", "q": "What music events has John attended?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "single-hop", "q": "What cause did the 5K charity run organized by John support?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "temporal", "q": "When did John start boot camp with his family?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "single-hop", "q": "What recognition did Maria receive at the homeless shelter in August 2023?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "single-hop", "q": "What is the name of Maria's puppy she got two weeks before August 11, 2023?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "single-hop", "q": "What activity did John and Max enjoy together last summer?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "temporal", "q": "When did John have a party with veterans?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "multi-hop", "q": "What events for veterans has John participated in?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "single-hop", "q": "Why does John say he feels stuck and questioning his decisions and goals?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "single-hop", "q": "How does John describe the camping trip with Max?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "multi-hop", "q": "What are the names of John's children?", "ok": false, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "single-hop", "q": "What is the name of Maria's second puppy?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "single-hop", "q": "How is Maria's new puppy adjusting to its new home?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "temporal", "q": "When did John get his dog Max?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "temporal", "q": "When did Maria join a gym?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "single-hop", "q": "What is John currently doing as a volunteer in August 2023?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "open-domain", "q": "What underlying condition might Joanna have based on her allergies?", "ok": false, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "single-hop", "q": "What activities does John's family enjoy doing together?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "multi-hop", "q": "What area was hit by a flood?", "ok": false, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "single-hop", "q": "What did the donations help John's community acquire on 16 August, 2023?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "single-hop", "q": "What is one of Joanna's favorite movies?", "ok": false, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "temporal", "q": "When did Maria get in a car accident?", "ok": false, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "multi-hop", "q": "What activities has Maria done with her church friends?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "temporal", "q": "When was John's old area hit with a flood?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "single-hop", "q": "What is Nate's favorite movie trilogy?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "single-hop", "q": "What is Nate's favorite book series about?", "ok": false, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "multi-hop", "q": "What exercises has John done?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "single-hop", "q": "What color did Nate choose for his hair?", "ok": false, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "single-hop", "q": "What game was the second tournament that Nate won based on?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "temporal", "q": "When did Maria go hiking with her church friends?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "single-hop", "q": "What kind of lighting does Nate's gaming room have?", "ok": false, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "open-domain", "q": "What nickname does Nate use for Joanna?", "ok": false, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "single-hop", "q": "What is Joanna's third screenplay about?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "single-hop", "q": "What is Nate's favorite video game?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "multi-hop", "q": "What food item did Maria drop off at the homeless shelter?", "ok": false, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "multi-hop", "q": "Who have written notes of gratitude to Maria?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "temporal", "q": "When did John have his first firefighter call-out?", "ok": false, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "single-hop", "q": "What did Joanna just finish last Friday on 23 January, 2022?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "single-hop", "q": "What genre is Joanna's first screenplay?", "ok": true, "err": null}
+{"step": 4, "cfg": "with dates", "cat": "single-hop", "q": "What type of movies does Nate enjoy watching the most?", "ok": true, "err": null}

@@ -1,0 +1,18 @@
+__pycache__/
+*.pyc
+indexes/
+*.sqlite
+
+# Benchmark corpora: downloaded, not authored here. LongMemEval is 265 MB per
+# file and MultiHop-RAG 11 MB; eval/data/README.md says where they come from.
+eval/data/lme_s*.json
+eval/data/locomo10.json
+eval/data/mhrag_*.json
+
+# Embedding cache: 120 MB of vectors, rebuildable for a few cents.
+eval/results/vectors.json
+
+# Kept locally, not published: the research log and the refuted-approaches
+# archive are article material — publishing them is a separate decision.
+FINDINGS.md
+attic/

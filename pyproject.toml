@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "yait-byheart"
+dynamic = ["version"]            # single source of truth: yait_byheart.__version__
+description = "Conversation memory that knows the dialogue by heart: verbatim, zero infrastructure, cache-warm."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "yait", email = "hello@yait.io" }]
+keywords = ["memory", "llm", "conversation", "context", "prompt-cache"]
+
+[project.urls]
+Homepage = "https://github.com/yaitio/byheart"
+
+[tool.setuptools]
+packages = ["yait_byheart"]
+
+# Version is read from yait_byheart/__init__.py (__version__) — one place to bump.
+[tool.setuptools.dynamic]
+version = { attr = "yait_byheart.__version__" }
