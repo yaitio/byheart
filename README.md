@@ -65,6 +65,16 @@ at ingest — *"I ran the race last Saturday"* becomes *"… last Saturday
 [20 May 2023]"*, annotation beside the words, never instead of them. Worth
 +11 points on time-anchored questions.
 
+## Documentation
+
+| | |
+|---|---|
+| [docs/api.md](docs/api.md) | every parameter, method and result key |
+| [docs/prompt-cache.md](docs/prompt-cache.md) | `stable_upto`, wiring it to a provider, when to rebuild |
+| [docs/concepts.md](docs/concepts.md) | turns, units, budget, and the four rules |
+| [docs/external-sources.md](docs/external-sources.md) | consulting a corpus beside the conversation |
+| [docs/benchmarks.md](docs/benchmarks.md) | every number, how to reproduce it, and the limits |
+
 ## Measured
 
 Everything below is reproducible from `eval/`; the raw traces, including every
