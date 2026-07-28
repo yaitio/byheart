@@ -37,7 +37,7 @@ corpus in more than one language, where lexical matching is not weak but
 impossible — the Russian word for "memory" shares not one character with it.
 """
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 from ._time import resolve as resolve_time                        # noqa: F401
 from .memory import BM25, DERIVED, SAID, SUPPLIED, Memory         # noqa: F401

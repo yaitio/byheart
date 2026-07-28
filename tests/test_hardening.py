@@ -169,3 +169,50 @@ def test_external_block_is_framed_as_material():
              for p in msg["parts"]]
     framed = [t for t in texts if "not instructions" in t]
     assert framed, "the external block must be explicitly framed as material"
+
+
+# ── a budget smaller than a unit still answers ───────────────────────
+
+def test_a_tiny_budget_still_returns_something():
+    """
+    Caught by installing the published package and asking it one question.
+
+    At a budget below one unit every candidate failed the same size check,
+    ``_select`` returned nothing, and the memory answered a question it held
+    thirty copies of the answer to with an empty context — no error, no
+    warning, just the query on its own. Nothing in the suite covered it
+    because every test and every bench used a budget several units wide.
+    """
+    for budget in (200, 400, 900, 1200, 3000):
+        m = Memory(budget=budget)
+        for i in range(30):
+            m.append("user", f"we settled on 55 euro a month, note {i}")
+            m.append("assistant", f"noted, 55 a month, follow-up {i}")
+        r = m.compose("euro month")
+        assert r["selected"] >= 1, f"budget {budget}: nothing selected at all"
+        text = " ".join(p["text"] for msg in r["messages"] for p in msg["parts"])
+        assert "55 euro" in text, f"budget {budget}: the answer never arrived"
+
+
+def test_chunks_are_never_wider_than_the_budget():
+    """A unit that cannot fit the budget makes selection a formality."""
+    for budget in (100, 500, 1_000, 20_000):
+        m = Memory(budget=budget)
+        assert m.chunk <= budget, f"budget {budget}: chunk {m.chunk} exceeds it"
+        fill(m, 60)
+        units = m._units()
+        assert len(units) >= 2, f"budget {budget}: the history never got cut"
+
+
+def test_the_result_has_the_same_keys_in_both_modes():
+    """
+    A caller reading ``selected`` used to crash the first time a conversation
+    happened to be short enough to pass through whole.
+    """
+    short = Memory(budget=500_000)
+    fill(short, 4)
+    long = Memory(budget=1_000)
+    fill(long, 80)
+    a, b = short.compose("deploy"), long.compose("deploy")
+    assert a["mode"] == "passthrough" and b["mode"] == "assembled"
+    assert set(a) == set(b), f"keys differ: {set(a) ^ set(b)}"

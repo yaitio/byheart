@@ -40,9 +40,9 @@ not collapse — recall falls from 0.93 to 0.73 as a question shares less
 vocabulary with its answer, and a dense retriever measured at the same 0.729
 there, so the argument for adding one did not survive contact with a number.
 Across languages it is a different matter and untested: the Russian word for
-"memory" shares not one character with it, so the failure is total rather
-than gradual. ``retriever``
-takes any object with ``fit`` and ``rank`` for whoever needs that.
+"memory" shares not one character with it, so the failure is total rather than
+gradual. ``retriever`` takes any object with ``fit`` and ``rank`` for whoever
+needs that.
 """
 
 from __future__ import annotations
@@ -267,7 +267,10 @@ class Memory:
     characters are what the code can actually count without a tokenizer, but
     plan capacity at ×4.
 
-    **compose() result**: ``messages`` is always in a shape a provider accepts;
+    **compose() result** carries the same keys in both modes — ``messages``,
+    ``mode``, ``chars``, ``reselected``, ``selected``, ``of_units``,
+    ``included``, ``stable_upto``. ``messages`` is always in a shape a
+    provider accepts;
     ``stable_upto`` is the index of the last message that repeats verbatim from
     turn to turn — the natural cache breakpoint — and is ``-1`` when nothing is
     stable yet, in which case do not mark anything. ``included`` lists which
@@ -290,7 +293,12 @@ class Memory:
         # score 0.723 evidence recall, arbitrary groups of them 0.823, and
         # model-found topic boundaries 0.844. Ninety per cent of the distance
         # costs nothing, which is why this is the default and a model is not.
-        self.chunk = chunk
+        #
+        # Never larger than the budget: units that cannot fit the budget make
+        # selection a formality, and the default 900 against a smaller budget
+        # is an easy thing to configure by accident. Half, so that two units
+        # can be chosen and relevance has something to rank.
+        self.chunk = min(chunk, max(1, budget // 2))
         self.retriever = retriever or BM25()
         # A callable returning boundary indices, if you have a better way of
         # finding topic changes than a character counter. The package ships
@@ -480,14 +488,26 @@ class Memory:
         Every unit competes, the newest included. What survives is whatever is
         about the question; age only breaks ties, through the ranking, and gets
         no say of its own.
+
+        If nothing fits, the best-ranked unit goes anyway. A budget smaller
+        than a single unit used to select *nothing* — the memory answered a
+        question it held thirty copies of the answer to with an empty context
+        and no complaint, because every candidate failed the same size test.
+        An oversized context is a cost; an empty one is a wrong answer, and
+        rule 3 already accepts running over budget when the alternative is
+        worse. Whole, never truncated: cutting a unit would break the one
+        property this design is built on.
         """
         picked, used = [], 0
-        for i in self._rank(units, query):
+        order = self._rank(units, query)
+        for i in order:
             t = units[i]["text"]
             if used + len(t) > room:
                 continue
             picked.append(i)
             used += len(t)
+        if not picked and order:
+            picked = [order[0]]
         return sorted(picked)
 
     def _stable(self, old: list, new: list) -> bool:
@@ -528,8 +548,15 @@ class Memory:
             stable_upto = len(msgs) - 1
             msgs += self._external(external_query or query)
             msgs.append({"role": "user", "parts": [{"type": "text", "text": query}]})
+            # Same keys in both modes. They used to differ — ``selected`` and
+            # ``of_units`` existed only in the assembled result — so a caller
+            # reading them crashed the first time a conversation happened to
+            # be short. Below the budget everything is sent, so everything
+            # counts as selected; that is what the numbers mean here.
+            units = self._units()
             return {"messages": msgs, "mode": "passthrough",
                     "chars": self._size(), "reselected": False,
+                    "selected": len(units), "of_units": len(units),
                     "included": list(range(len(self.turns))),
                     "stable_upto": stable_upto}
 

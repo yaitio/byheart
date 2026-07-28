@@ -87,7 +87,13 @@ def test_appending_a_turn_extends_the_open_unit():
     m.append("user", "a new turn that extends the open segment")
     m.compose("topic 1")
     assert m._index_keys != keys
-    assert keys[:-1] == m._index_keys[:-1], "only the open unit may have moved"
+    # Only the open end may move. The settled units keep their spans exactly,
+    # whether the appended turn merely extended the open stretch or closed it
+    # and started a new one — both happen, and which one depends on the chunk
+    # size, so the invariant is about the settled prefix and not about the
+    # number of units.
+    assert set(keys[:-1]) <= set(m._index_keys), "a settled unit changed span"
+    assert len(m._index_keys) >= len(keys)
 
 
 def test_index_is_rebuilt_when_a_segment_boundary_appears():
