@@ -12,7 +12,9 @@ eval/data/mhrag_*.json
 # Embedding cache: 120 MB of vectors, rebuildable for a few cents.
 eval/results/vectors.json
 
-# Kept locally, not published: the research log and the refuted-approaches
-# archive are article material — publishing them is a separate decision.
+# Kept locally, not published: the research log, the article plan and the
+# refuted-approaches archive are all source material for writing. Publishing
+# any of them is a separate decision.
 FINDINGS.md
+ARTICLES.md
 attic/
