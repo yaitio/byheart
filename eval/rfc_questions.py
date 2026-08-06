@@ -297,6 +297,12 @@ HAND: "list[dict]" = [
      "answer": "413 Content Too Large, in RFC 9110."},
 
     # ── aggregate ────────────────────────────────────────────────────────
+    #
+    # These six are the ones that test whether the corpus helps beyond what
+    # its headers already state. The edge-derived aggregate questions ask for
+    # a revision chain, which is exactly what an Obsoletes: edge encodes — a
+    # graph built on those edges answers them almost tautologically. These ask
+    # what *changed*, which is in the prose and in no header.
     {"class": "aggregate", "origin": "hand",
      "question": "Across the corpus, how did the specification of mandatory "
                  "cipher suites change between the TLS versions present?",
@@ -305,6 +311,54 @@ HAND: "list[dict]" = [
      "answer": "TLS 1.2 mandates TLS_RSA_WITH_AES_128_CBC_SHA; TLS 1.3 "
                "replaces the suite list entirely and mandates "
                "TLS_AES_128_GCM_SHA256."},
+    {"class": "aggregate", "origin": "hand",
+     "question": "Status code 413 has been renamed more than once. Give the "
+                 "names it has carried, in order, across the HTTP "
+                 "specifications in this corpus.",
+     "evidence": ["RFC 2068 §10.4.14 413 Request Entity Too Large",
+                  "RFC 7231 §6.5.11 413 Payload Too Large",
+                  "RFC 9110 §15.5.14 413 Content Too Large"],
+     "answer": "Request Entity Too Large (RFC 2068) → Payload Too Large "
+               "(RFC 7231) → Content Too Large (RFC 9110)."},
+    {"class": "aggregate", "origin": "hand",
+     "question": "Which side of a TLS connection sends the Certificate Verify "
+                 "message, and did that change across the TLS versions in the "
+                 "corpus?",
+     "evidence": ["RFC 2246 §7.4.8 Certificate verify",
+                  "RFC 5246 §7.4.8 Certificate Verify",
+                  "RFC 8446 §4.4.3 Certificate Verify"],
+     "answer": "In TLS 1.0 and 1.2 it verifies a *client* certificate and is "
+               "sent only by the client. TLS 1.3 generalises it to either "
+               "endpoint proving possession of its private key, and the "
+               "server sends it too."},
+    {"class": "aggregate", "origin": "hand",
+     "question": "How does TLS 1.3 change the way a peer indicates which "
+                 "signature algorithms it accepts, compared with TLS 1.2?",
+     "evidence": ["RFC 5246 §7.4.1.4.1 Signature Algorithms",
+                  "RFC 8446 §4.2.3 Signature Algorithms"],
+     "answer": "TLS 1.2 sends one list of hash/signature pairs in preference "
+               "order. TLS 1.3 splits it into two extensions — "
+               "signature_algorithms for handshake signatures and "
+               "signature_algorithms_cert for signatures in certificates."},
+    {"class": "aggregate", "origin": "hand",
+     "question": "Did the analysis of replay attacks against Digest "
+                 "authentication change between the two specifications that "
+                 "cover it?",
+     "evidence": ["RFC 2069 §3.2 Replay Attacks",
+                  "RFC 2617 §4.5 Replay Attacks"],
+     "answer": "No — the reasoning is carried over essentially unchanged; a "
+               "replay of a simple GET gains the eavesdropper nothing they "
+               "have not already seen."},
+    {"class": "aggregate", "origin": "hand",
+     "question": "Compare how the handshake is organised in the TLS "
+                 "generations present in the corpus.",
+     "evidence": ["RFC 2246 §7 The TLS Handshake Protocol",
+                  "RFC 5246 §7.4 Handshake Protocol",
+                  "RFC 8446 §4 Handshake Protocol"],
+     "answer": "TLS 1.0 and 1.2 share a multi-round-trip structure with a "
+               "separate change-cipher-spec step; TLS 1.3 restructures it "
+               "into one round trip with encryption starting after the "
+               "server's first flight."},
 ]
 
 
