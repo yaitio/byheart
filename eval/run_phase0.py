@@ -57,6 +57,13 @@ def baseline(store: Knowledge, k: int):
     return arm
 
 
+def graph_arm(corpus, k: int):
+    """The same store, read with its structure. No model is called here."""
+    def arm(q):
+        return [h["source"] for h in corpus.search(q["question"], k=k)]
+    return arm
+
+
 def oracle_arm(k: int):
     """Hands back the answer. Anything below 1.0 indicts the metric."""
     def arm(q):
@@ -108,6 +115,9 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--holdout", action="store_true")
     ap.add_argument("-k", type=int, default=10)
+    ap.add_argument("--hops", type=int, default=1)
+    ap.add_argument("--all-edges", action="store_true",
+                    help="follow citations too, not only asserted relations")
     args = ap.parse_args()
 
     data = json.loads(QUESTIONS.read_text())
@@ -133,15 +143,44 @@ def main() -> None:
     base = score(baseline(store, args.k), questions)
     table("baseline — plain lexical retrieval", base, questions)
 
-    # 3. the gate: can it fail where predicted?
+    # 3. the same corpus read with its structure
+    graph_path = HERE / "data" / "rfc.graph.jsonl"
+    withg = None
+    if graph_path.exists():
+        from yait_byheart import Corpus, Graph
+        # Only relations the series asserts about itself. Following citations
+        # as well doubled the document scope (4.2 → 20.9) and halved what was
+        # solved (6 → 3 of 20): a "see also" is not a claim, and treating it as
+        # one answers "what replaced this" with whatever happened to be cited.
+        rels = None if args.all_edges else ("obsoletes", "updates")
+        corpus = Corpus(store, Graph(graph_path), hops=args.hops, relations=rels)
+        withg = score(graph_arm(corpus, args.k), questions)
+        table(f"with the graph — {len(corpus.graph)} edges, {args.hops} hop(s), "
+              f"{'all relations' if args.all_edges else 'asserted relations only'}, "
+              f"no model call", withg, questions)
+
+    # 4. the gate
     per_class = by_class(base, questions)
-    multihop = statistics.mean(per_class.get("multihop", [0]))
-    aggregate = statistics.mean(per_class.get("aggregate", [0]))
     print("\ngate")
-    for name, value in (("multihop", multihop), ("aggregate", aggregate)):
+    for name in ("multihop", "aggregate"):
+        value = statistics.mean(per_class.get(name, [0]))
         verdict = ("room to show something" if value < 0.8 else
                    "TOO EASY — rewrite the questions, not the conclusion")
         print(f"  {name:<12}{value:>7.3f}   {verdict}")
+
+    # 5. does the structure earn itself?
+    if withg:
+        print("\nbaseline → with the graph, by class")
+        gclass = by_class(withg, questions)
+        for name in sorted(per_class):
+            was = statistics.mean(per_class[name])
+            now = statistics.mean(gclass.get(name, [0]))
+            arrow = "→" if abs(now - was) < 1e-9 else ("↑" if now > was else "↓")
+            print(f"  {name:<12}{was:>7.3f} {arrow} {now:<7.3f}"
+                  f"  {now - was:+.3f}")
+        paired({q: base[q] >= 1.0 for q in base},
+               {q: withg[q] >= 1.0 for q in withg},
+               names=("base", "graph"))
 
 
 if __name__ == "__main__":

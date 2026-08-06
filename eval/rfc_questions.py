@@ -373,12 +373,22 @@ def verify(questions: list, corpus: Corpus) -> "tuple[list, list]":
     return good, bad
 
 
-def build(target_per_class: int = 30) -> dict:
+def build(multihop: int = 100, aggregate: int = 30) -> dict:
+    """
+    Assemble, verify and freeze.
+
+    The multihop target is deliberately larger than the others. A paired test
+    counts only the questions where two arms disagree, and at twenty of them
+    the graph moved three — a real doubling of the class that no honest test
+    could call. The material is there (186 edges carry a section both
+    documents share), so the sample size is a choice, and a class that cannot
+    reach a verdict is a class not worth running.
+    """
     corpus = Corpus()
     edges = json.loads(EDGES.read_text())["edges_inside"]
 
-    derived = (multihop_from_edges(corpus, edges, target_per_class - 1)
-               + aggregate_from_edges(corpus, edges, target_per_class - 1))
+    derived = (multihop_from_edges(corpus, edges, multihop)
+               + aggregate_from_edges(corpus, edges, aggregate))
     hand, bad_hand = verify(HAND, corpus)
     good, bad = verify(derived, corpus)
     bad += bad_hand

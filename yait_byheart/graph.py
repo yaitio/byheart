@@ -224,7 +224,12 @@ class Graph:
 
         self._canon = {}
         self._adj: "dict[str, set[str]]" = defaultdict(set)
+        # Both directions. A relation like "obsoletes" only answers the
+        # question people actually ask — *what replaced this* — when read
+        # backwards, and an index holding one side silently returns nothing
+        # rather than saying it cannot look that way.
         self._out: "dict[str, list[dict]]" = defaultdict(list)
+        self._in: "dict[str, list[dict]]" = defaultdict(list)
         self._src: "dict[str, set[str]]" = defaultdict(set)
         self._tok: "dict[str, set[str]]" = defaultdict(set)
 
@@ -236,6 +241,7 @@ class Graph:
             self._adj[s].add(o)
             self._adj[o].add(s)
             self._out[s].append(edge)
+            self._in[o].append(edge)
             if edge["src"]:
                 self._src[s].add(edge["src"])
                 self._src[o].add(edge["src"])
@@ -258,13 +264,36 @@ class Graph:
         return self._find(name)
 
     # ── reading ──────────────────────────────────────────────────────────
-    def mentions(self, query: str) -> "set[str]":
-        """Nodes whose name shares a stemmed word with the query."""
+    def mentions(self, query: str, share: float = 0.1) -> "set[str]":
+        """
+        Nodes whose name shares a *distinguishing* word with the query.
+
+        A word carried by more than ``share`` of the entities names nothing:
+        every node in an RFC graph contains "RFC", so matching on it returns
+        the whole corpus and the caller cannot tell a hit from a flood. The
+        test is the same one idf makes, reduced to a threshold because there
+        is no ranking here to weight — a name either identifies or it does not.
+
+        Falls back to the unfiltered match when nothing distinguishing is
+        left, so a query made entirely of common words still returns
+        something rather than silently nothing.
+        """
         self._index()
+        ceiling = max(1, int(len(self._tok and self._nodes()) * share))
         out: "set[str]" = set()
+        loose: "set[str]" = set()
         for word in _W.findall(query.lower()):
-            out |= self._tok.get(_stem(word), set())
-        return out
+            hits = self._tok.get(_stem(word), set())
+            if not hits:
+                continue
+            loose |= hits
+            if len(hits) <= ceiling:
+                out |= hits
+        return out or loose
+
+    def _nodes(self) -> "set[str]":
+        self._index()
+        return set(self._adj) | set(self._out) | set(self._in)
 
     def neighbours(self, entity: str, hops: int = 1) -> "set[str]":
         """Everything reachable within ``hops`` edges, excluding the start."""
@@ -279,9 +308,26 @@ class Graph:
             seen |= frontier
         return seen - {self._find(entity)}
 
-    def edges_of(self, entity: str) -> "list[dict]":
+    def edges_of(self, entity: str, direction: str = "both") -> "list[dict]":
+        """
+        Edges touching an entity.
+
+        ``direction`` is ``"out"`` (the entity is the subject), ``"in"`` (it is
+        the object) or ``"both"``. The default is both because the useful
+        question about a directed relation is usually the reverse one — *what
+        replaced this*, not *what did this replace* — and a caller who forgets
+        to ask that way gets an empty list rather than an error.
+        """
         self._index()
-        return list(self._out.get(self._find(entity), ()))
+        node = self._find(entity)
+        if direction not in ("out", "in", "both"):
+            raise ValueError("direction is 'out', 'in' or 'both'")
+        got = []
+        if direction in ("out", "both"):
+            got += self._out.get(node, [])
+        if direction in ("in", "both"):
+            got += self._in.get(node, [])
+        return sorted(got, key=lambda e: e.get("seq", 0))
 
     def sources_for(self, entity: str, hops: int = 0) -> "set[str]":
         """

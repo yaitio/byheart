@@ -66,9 +66,10 @@ is the one place a vector index has an argument that survives a number.
 __version__ = "0.1.1"
 
 from ._time import resolve as resolve_time                        # noqa: F401
+from .corpus import Corpus                                        # noqa: F401
 from .graph import Graph                                          # noqa: F401
 from .knowledge import Knowledge, doc_id                          # noqa: F401
 from .memory import BM25, DERIVED, SAID, SUPPLIED, Memory         # noqa: F401
 
-__all__ = ["Memory", "Knowledge", "Graph", "BM25", "resolve_time", "doc_id",
+__all__ = ["Memory", "Knowledge", "Graph", "Corpus", "BM25", "resolve_time", "doc_id",
            "SAID", "SUPPLIED", "DERIVED"]
