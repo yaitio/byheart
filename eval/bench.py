@@ -223,3 +223,99 @@ def report(cells: dict, weights: dict | None = None, claim: float | None = None,
         verdict = "inside the interval" if abs(d) < 1.96 else "OUTSIDE the interval"
         print(f"\ncompetitor's claim {claim:.1%}: {d:+.1f} sigma, {verdict}")
     return p
+
+
+# ── comparing two arms ───────────────────────────────────────────────────────
+
+def paired(a: dict, b: dict, names: "tuple[str, str]" = ("A", "B"),
+           quiet: bool = False) -> dict:
+    """
+    Compare two arms on the questions they both answered.
+
+    ``a`` and ``b`` map a question id to a verdict — a bool, or a list of
+    bools when the question was asked several times. Only questions present in
+    both are used, and only the ones where the two disagree carry any
+    information about the difference: a question both got right says nothing
+    about which is better, and counting it dilutes the ones that do.
+
+    That dilution is not a rounding matter at the sizes this project runs.
+    With thirty questions the standard error of a rate is about nine points,
+    so an unpaired comparison cannot separate anything under roughly eighteen
+    — which is larger than most effects worth shipping. Pairing throws away
+    the agreement and tests the disagreement, where the whole signal is.
+
+    ``p`` is an exact two-sided sign test. Below six discordant questions no
+    honest test rejects anything at all, and ``enough`` says so rather than
+    letting a small ``p`` off a handful of pairs look like a finding.
+    """
+    def rate(v) -> float:
+        return statistics.mean([bool(x) for x in v]) if isinstance(v, (list, tuple)) \
+            else float(bool(v))
+
+    shared = sorted(set(a) & set(b))
+    if not shared:
+        raise Aborted("the two arms have no question in common — nothing to pair")
+
+    wins_a = wins_b = tied = 0
+    for q in shared:
+        ra, rb = rate(a[q]), rate(b[q])
+        if   ra > rb: wins_a += 1
+        elif rb > ra: wins_b += 1
+        else:         tied   += 1
+
+    n = wins_a + wins_b
+    # Exact binomial at p=0.5: the chance of a split this lopsided or worse.
+    tail = sum(math.comb(n, i) for i in range(min(wins_a, wins_b) + 1)) / (2 ** n) \
+        if n else 1.0
+    p = min(1.0, 2 * tail)
+    out = {"only_" + names[0]: wins_a, "only_" + names[1]: wins_b,
+           "tied": tied, "discordant": n, "p": p, "enough": n >= 6,
+           "shared": len(shared)}
+
+    if not quiet:
+        print(f"\npaired on {len(shared)} shared question(s)")
+        print(f"  {names[0]} only: {wins_a}    {names[1]} only: {wins_b}    "
+              f"both alike: {tied}")
+        if not n:
+            print("  the two never disagreed — no evidence either way")
+        elif not out["enough"]:
+            print(f"  {n} disagreement(s): too few to conclude anything, "
+                  f"whatever p says (p={p:.3f})")
+        else:
+            verdict = "different" if p < 0.05 else "not distinguishable"
+            print(f"  p={p:.4f} — {verdict}")
+    return out
+
+
+# ── checking the instrument ──────────────────────────────────────────────────
+
+def controls(oracle: list, noise: list, floor: float = 0.95,
+             ceiling: float = 0.05) -> bool:
+    """
+    Verify the measurement before believing anything measured with it.
+
+    ``oracle`` is the harness run over material that contains the answer;
+    ``noise`` the same harness over material that cannot. The first must score
+    near everything and the second near nothing. If it does not, what is
+    broken is the metric, and every comparison built on it is wrong in a
+    direction that nothing in the output will reveal — a scorer that misses a
+    correct answer one time in four makes every arm look equally mediocre, and
+    the arms are then ranked by which of them the scorer happens to dislike.
+    
+    Half an hour of calls, and the only check here that can say the numbers
+    themselves are worthless. Run it before the set, not after the surprise.
+    """
+    if not oracle or not noise:
+        raise Aborted("controls need both arms: an oracle and a noise run")
+    hi, lo = statistics.mean(oracle), statistics.mean(noise)
+    ok = hi >= floor and lo <= ceiling
+
+    print(f"\ncontrols   oracle {hi:.1%} (want ≥{floor:.0%}, n={len(oracle)})"
+          f"   noise {lo:.1%} (want ≤{ceiling:.0%}, n={len(noise)})")
+    if ok:
+        print("  the instrument reads")
+    else:
+        print("  BROKEN: the metric is what is being measured here, not the "
+              "system. Fix it before running the set — results taken with it "
+              "are biased and nothing downstream will show it.")
+    return ok
