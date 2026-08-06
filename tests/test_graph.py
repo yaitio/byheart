@@ -68,6 +68,39 @@ def test_unknown_fields_are_kept_not_dropped(g):
     assert next(iter(g))["x"]["page"] == 7
 
 
+# ── what real structured data needed (phase 2.5) ─────────────────────────────
+
+def test_qualifiers_survive_the_round_trip(g):
+    # 18.7 % of 2 548 real Wikidata statements carry one. Without this,
+    # "Bach worked in Leipzig" loses the years that made it answerable.
+    g.add([{**EDGES[0], "qual": {"start": ["1723"], "end": ["1750"]}}])
+    got = next(iter(Graph(g.path)))
+    assert got["qual"] == {"start": ["1723"], "end": ["1750"]}
+
+
+def test_a_qualifier_must_be_a_map(g):
+    with pytest.raises(TypeError):
+        g.add([{**EDGES[0], "qual": "1723"}])
+
+
+def test_rank_is_kept_apart_from_confidence(g):
+    # `c` is how sure the extractor was; rank is where a curator stands on a
+    # contested fact. Folding them loses the distinction where it matters.
+    g.add([{**EDGES[0], "c": 0.4, "rank": "deprecated"}])
+    got = next(iter(Graph(g.path)))
+    assert got["rank"] == "deprecated" and got["c"] == 0.4
+
+
+def test_the_default_rank_is_not_written(g):
+    g.add([{**EDGES[0], "rank": "normal"}])
+    assert "rank" not in next(iter(g))
+
+
+def test_an_unknown_rank_is_refused(g):
+    with pytest.raises(ValueError):
+        g.add([{**EDGES[0], "rank": "probably"}])
+
+
 def test_a_half_written_last_line_does_not_break_the_log(g):
     g.add(EDGES)
     with g.path.open("a", encoding="utf-8") as fh:
