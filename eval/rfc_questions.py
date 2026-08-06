@@ -359,6 +359,106 @@ HAND: "list[dict]" = [
                "separate change-cipher-spec step; TLS 1.3 restructures it "
                "into one round trip with encryption starting after the "
                "server's first flight."},
+
+    # ── the second batch, written to give the class enough questions to
+    # conclude anything. Four of them cannot carry a verdict, and the class
+    # exists to test whether structure helps beyond what it trivially encodes.
+    {"class": "aggregate", "origin": "hand",
+     "question": "How did the treatment of 1xx status codes change between "
+                 "the earliest and the current HTTP specification?",
+     "evidence": ["RFC 1945 §9.1 Informational 1xx",
+                  "RFC 9110 §15.2 Informational 1xx"],
+     "answer": "HTTP/1.0 defined none and merely noted they might be useful "
+               "for experiments; the current specification forbids sending a "
+               "1xx response to an HTTP/1.0 client outright."},
+    {"class": "aggregate", "origin": "hand",
+     "question": "What does a server send with a 4xx response, and how has "
+                 "the wording of that requirement changed across the HTTP "
+                 "specifications here?",
+     "evidence": ["RFC 1945 §9.4 Client Error 4xx",
+                  "RFC 9110 §15.5 Client Error 4xx"],
+     "answer": "An explanation of the error, except to a HEAD request. HTTP/1.0 "
+               "called it an *entity* and said the server *should* include it; "
+               "the current text calls it a *representation* and uses the "
+               "normative SHOULD."},
+    {"class": "aggregate", "origin": "hand",
+     "question": "Content codings are applied to what, according to the HTTP "
+                 "specifications in the corpus? Trace the wording across all "
+                 "of them.",
+     "evidence": ["RFC 1945 §3.5 Content Codings",
+                  "RFC 2616 §3.5 Content Codings",
+                  "RFC 7231 §3.1.2.1 Content Codings",
+                  "RFC 9110 §8.4.1 Content Codings"],
+     "answer": "Three different nouns in four documents: a *resource* in "
+               "HTTP/1.0, an *entity* in HTTP/1.1, and a *representation* from "
+               "RFC 7231 onward — the wider separation of a resource from its "
+               "representations, visible in one sentence."},
+    {"class": "aggregate", "origin": "hand",
+     "question": "Does the corpus define a replay attack once, or does the "
+                 "meaning depend on where you look?",
+     "evidence": ["RFC 2069 §3.2 Replay Attacks",
+                  "RFC 3552 §3.3.1 Replay Attacks"],
+     "answer": "Two scopes. The security-guidelines document gives the general "
+               "case — an attacker records messages and plays them back, "
+               "without needing to understand them. The Digest authentication "
+               "text analyses one instance of it and argues a replayed GET "
+               "gains the eavesdropper nothing."},
+    {"class": "aggregate", "origin": "hand",
+     "question": "Which characters may a language tag contain, and did that "
+                 "loosen or tighten between the specifications in the corpus?",
+     "evidence": ["RFC 1766 §7 Character set considerations",
+                  "RFC 5646 §7 Character Set Considerations"],
+     "answer": "It tightened into a rule. The earlier text says codes *may "
+               "always* be expressed in the US-ASCII repertoire (a-z); the "
+               "later one *requires* only A-Z, a-z, 0-9 and hyphen-minus, so "
+               "the composition of a tag raises no character-set issue at all."},
+    {"class": "aggregate", "origin": "hand",
+     "question": "Did the internationalization requirements change between the "
+                 "two WebDAV specifications in the corpus?",
+     "evidence": ["RFC 2518 §16 Internationalization Considerations",
+                  "RFC 4918 §19 Internationalization Considerations"],
+     "answer": "No. Both comply with the IETF Character Set Policy of RFC 2277 "
+               "and locate human-readable fields in the same two places — a "
+               "property value or an error message in a response body. The "
+               "section moved number and kept its content."},
+    {"class": "aggregate", "origin": "hand",
+     "question": "Track how the description of the 3xx class of status codes "
+                 "developed across the HTTP specifications present.",
+     "evidence": ["RFC 1945 §9.3 Redirection 3xx",
+                  "RFC 2616 §10.3 Redirection 3xx",
+                  "RFC 9110 §15.4 Redirection 3xx"],
+     "answer": "The sentence is inherited nearly verbatim: HTTP/1.0's lower-case "
+               "'may' becomes the normative MAY in HTTP/1.1, and the current "
+               "text keeps the opening and adds an explicit taxonomy of "
+               "redirect types."},
+    {"class": "aggregate", "origin": "hand",
+     "question": "What happened to the severity level carried by a TLS alert "
+                 "across the TLS versions in the corpus?",
+     "evidence": ["RFC 2246 §7.2 Alert protocol",
+                  "RFC 8446 §6 Alert Protocol"],
+     "answer": "In TLS 1.0 an alert conveys severity and a description, and a "
+               "fatal level terminates the connection immediately. In TLS 1.3 "
+               "the severity became a legacy field retained only for "
+               "compatibility, and alerts are encrypted like other messages."},
+    {"class": "aggregate", "origin": "hand",
+     "question": "When may a server ask the client for a certificate, and "
+                 "where does that message sit in the handshake, across the "
+                 "TLS versions here?",
+     "evidence": ["RFC 2246 §7.4.4 Certificate request",
+                  "RFC 8446 §4.3.2 Certificate Request"],
+     "answer": "Optional in both. In TLS 1.0 it immediately follows the Server "
+               "Key Exchange, or the Server Certificate when that is absent; "
+               "in TLS 1.3 it MUST follow EncryptedExtensions and carries a "
+               "certificate_request_context and extensions."},
+    {"class": "aggregate", "origin": "hand",
+     "question": "Where does HTTP take its definition of 'character set' from, "
+                 "and did that source change between the specifications in the "
+                 "corpus?",
+     "evidence": ["RFC 1945 §3.4 Character Sets",
+                  "RFC 2616 §3.4 Character Sets"],
+     "answer": "From MIME, and it did not change — both take the same "
+               "definition, describing a method used with tables to convert "
+               "octets into characters."},
 ]
 
 
