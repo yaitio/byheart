@@ -12,6 +12,12 @@ eval/data/lme_s*.json
 eval/data/locomo10.json
 eval/data/mhrag_*.json
 
+# The RFC corpus and the store built from it: public domain, downloaded by
+# eval/rfc_corpus.py, and reproducible exactly — same seeds, same walk, same
+# documents. The answer key it derives (rfc_edges.json) is regenerated with it.
+eval/data/rfc/
+eval/data/rfc_edges.json
+
 # Embedding cache: 120 MB of vectors, rebuildable for a few cents.
 eval/results/vectors.json
 
