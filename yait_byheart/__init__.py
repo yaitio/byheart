@@ -25,6 +25,19 @@ The four rules, each measured on its own in ``FINDINGS.md``:
 4. outside knowledge arrives as an ordinary message at the end, and only when
    it beats what the conversation itself turned up.
 
+A corpus to put behind rule 4 ships alongside, with the same commitments — no
+dependency, no server:
+
+    from yait_byheart import Memory, Knowledge
+
+    docs = Knowledge("handbook.db")          # SQLite FTS5, one file
+    docs.add({"text": chunk, "source": ...} for chunk in chunks)
+    mem = Memory(budget=20_000, external=docs)
+
+``Knowledge("memory")`` keeps it in process instead, and any store implementing
+``add`` / ``search`` / ``__iter__`` is accepted in the same place — which is
+also how a corpus moves between them: ``dst.add(src)``, in either direction.
+
 ``retriever`` takes anything with ``fit(docs)`` and ``rank(query)``, so a dense
 retriever can be injected. None ships here. One was written and measured:
 cosine alone scored 0.745 evidence recall against BM25's 0.832, and fusing the
@@ -40,6 +53,8 @@ impossible — the Russian word for "memory" shares not one character with it.
 __version__ = "0.1.1"
 
 from ._time import resolve as resolve_time                        # noqa: F401
+from .knowledge import Knowledge, doc_id                          # noqa: F401
 from .memory import BM25, DERIVED, SAID, SUPPLIED, Memory         # noqa: F401
 
-__all__ = ["Memory", "BM25", "resolve_time", "SAID", "SUPPLIED", "DERIVED"]
+__all__ = ["Memory", "Knowledge", "BM25", "resolve_time", "doc_id",
+           "SAID", "SUPPLIED", "DERIVED"]

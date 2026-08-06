@@ -2,6 +2,9 @@ __pycache__/
 *.pyc
 indexes/
 *.sqlite
+# A Knowledge store defaults to a path, and the obvious one is next to the
+# code. A corpus is data, sometimes licensed data — it does not belong here.
+*.db
 
 # Benchmark corpora: downloaded, not authored here. LongMemEval is 265 MB per
 # file and MultiHop-RAG 11 MB; eval/data/README.md says where they come from.
@@ -17,4 +20,5 @@ eval/results/vectors.json
 # any of them is a separate decision.
 FINDINGS.md
 ARTICLES.md
+ROADMAP.md
 attic/
