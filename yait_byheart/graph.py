@@ -1,0 +1,356 @@
+"""
+A graph over the corpus: what is connected to what, and where it was said.
+
+This is the store and the reading, not the extraction. Pulling entities and
+relations out of prose takes a model, and the package makes no model call —
+that is the property that turns a corpus into a **file** you can copy rather
+than a service someone has to keep running, and it is worth more than the
+convenience of shipping an extractor. Feed it triples from wherever you like;
+it will index them, walk them, and hand back the passages they point at.
+
+    from yait_byheart import Graph, Knowledge
+
+    g = Graph("books.edges.jsonl")
+    g.add([{"s": "Oslo", "p": "capital_of", "o": "Norway",
+            "src": "book:hobsbawm#p112", "q": "Oslo is the capital of Norway"}])
+
+    g.neighbours("Oslo")            # {'Norway'}
+    g.sources_for("Oslo")           # {'book:hobsbawm#p112'}
+
+Two append-only logs and nothing else is truth. Everything a query touches —
+adjacency, the token index, canonical identity — is rebuilt from them in one
+pass and thrown away freely, the same split the conversation memory already
+uses between its turns and its BM25 index.
+
+**Entities are not resolved in the edge log.** Two hundred pages later "the
+capital" turns out to be the node "Oslo", and if canonical ids were baked into
+the edges that discovery would be a rewrite. A second log carries aliases, and
+identity is a union-find over it at index time; a wrong merge is corrected by
+appending a correction, never by editing history. The same discipline the
+segment boundaries follow — settled ones do not move.
+
+**Every edge carries where it came from and, if you supply it, the sentence it
+came from.** The locator is what joins back to a ``Knowledge`` store, so an
+answer can be a passage rather than a paraphrase; the quote is what makes an
+edge someone else built checkable at all, which is the difference between a
+graph you can distribute and one people have to take on faith.
+"""
+
+from __future__ import annotations
+
+import json
+from collections import defaultdict
+from pathlib import Path
+from typing import Any, Iterable, Iterator
+
+from .memory import _W, _stem
+
+__all__ = ["Graph"]
+
+VERSION = 1
+
+
+def _norm(edge: Any) -> dict:
+    if not isinstance(edge, dict):
+        raise TypeError(f"an edge is a dict, got {type(edge).__name__}")
+    for field in ("s", "p", "o"):
+        if not str(edge.get(field) or "").strip():
+            raise ValueError(f"an edge needs {field!r}: {edge!r}")
+    out = {"s": str(edge["s"]).strip(), "p": str(edge["p"]).strip(),
+           "o": str(edge["o"]).strip(), "src": str(edge.get("src") or ""),
+           "q": str(edge.get("q") or ""), "c": float(edge.get("c", 1.0))}
+    extra = {k: v for k, v in edge.items() if k not in out and k != "seq"}
+    if extra:
+        out["x"] = extra
+    return out
+
+
+class Graph:
+    """
+    Edges and aliases on disk, indexes in memory.
+
+    ``path`` names the edge log; the alias log sits beside it with
+    ``.aliases`` in place of the final suffix, so a pack is a directory of
+    files whose names say what they are and one of them can be left out —
+    which is how a distributable pack drops its quotes to stay on the right
+    side of copyright without becoming a different format.
+    """
+
+    def __init__(self, path: "str | Path") -> None:
+        self.path = Path(path)
+        self.alias_path = self.path.with_suffix(".aliases" + self.path.suffix)
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self._edges: "list[dict]" = []
+        self._aliases: "list[dict]" = []
+        self._dirty = True
+        self._load()
+
+    # ── on disk ──────────────────────────────────────────────────────────
+    def _load(self) -> None:
+        self._edges = list(_read(self.path))
+        self._aliases = list(_read(self.alias_path))
+        self._dirty = True
+
+    def add(self, edges: "Iterable[Any]") -> int:
+        """
+        Append edges. Nothing is ever updated in place.
+
+        ``seq`` is assigned here and never reused, so a later tombstone can
+        refer to an edge that is no longer readable and every index built from
+        the log agrees on what came before what.
+        """
+        rows, start = [], self._next_seq()
+        for i, edge in enumerate(edges):
+            row = _norm(edge)
+            row["seq"] = start + i
+            rows.append(row)
+        _append(self.path, rows)
+        self._edges.extend(rows)
+        self._dirty = True
+        return len(rows)
+
+    def alias(self, alias: str, of: str, *, src: str = "", c: float = 1.0,
+              retract: bool = False) -> None:
+        """
+        Record that two surface forms name one thing — or that they do not.
+
+        Appending, not editing: a merge discovered late must not rewrite the
+        edges that used the old form, or every index and every stored locator
+        pointing at them silently changes meaning.
+
+        ``retract=True`` appends a denial rather than deleting the claim. A
+        union cannot be undone once made, so retractions are collected *before*
+        any merging and the denied pair is simply never joined; the mistaken
+        line stays in the log, which is the only way a reader can tell that the
+        question was settled rather than never asked.
+
+        Note that denying one pair does not always separate two names: if they
+        are also joined through a third, they stay together, and correctly so —
+        the relation is what it is, not what any single line says.
+        """
+        row = {"alias": str(alias).strip(), "of": str(of).strip(),
+               "src": src, "c": float(c)}
+        if not row["alias"] or not row["of"]:
+            raise ValueError("an alias needs both names")
+        if retract:
+            row["retract"] = True
+        _append(self.alias_path, [row])
+        self._aliases.append(row)
+        self._dirty = True
+
+    def forget(self, src: str) -> int:
+        """
+        Retire every edge from one source, and erase its quotes for good.
+
+        The edge stays as a tombstone because ``seq`` must not be reused, but
+        the quote is overwritten on disk — the reason to forget a source is
+        usually that its text should not be held, and a tombstone that keeps
+        the sentence would defeat it. The counterpart of ``Memory.redact``.
+        """
+        n = 0
+        for edge in self._edges:
+            if edge.get("src") == src and not edge.get("dead"):
+                edge["dead"] = True
+                edge["q"] = ""
+                n += 1
+        if n:
+            _rewrite(self.path, self._edges)
+            self._dirty = True
+        return n
+
+    # ── identity ─────────────────────────────────────────────────────────
+    def _build(self) -> None:
+        """Union-find over the alias log, then every index in one pass."""
+        parent: "dict[str, str]" = {}
+
+        def find(x: str) -> str:
+            parent.setdefault(x, x)
+            while parent[x] != x:
+                parent[x] = parent[parent[x]]
+                x = parent[x]
+            return x
+
+        def union(a: str, b: str) -> None:
+            ra, rb = find(a), find(b)
+            if ra != rb:
+                # The shorter surface form wins, so a canonical name is the
+                # plainest one seen rather than whichever happened to arrive
+                # first — "Oslo" over "the capital of Norway".
+                keep, drop = sorted((ra, rb), key=lambda s: (len(s), s))
+                parent[drop] = keep
+
+        # Retractions first, and unordered — a denial written after the claim
+        # it denies still has to reach it, and a union already made cannot be
+        # undone by anything that runs later.
+        denied = {frozenset((r["alias"], r["of"]))
+                  for r in self._aliases if r.get("retract")}
+        for row in self._aliases:
+            if row.get("retract"):
+                continue
+            if frozenset((row["alias"], row["of"])) in denied:
+                continue
+            union(row["alias"], row["of"])
+
+        self._canon = {}
+        self._adj: "dict[str, set[str]]" = defaultdict(set)
+        self._out: "dict[str, list[dict]]" = defaultdict(list)
+        self._src: "dict[str, set[str]]" = defaultdict(set)
+        self._tok: "dict[str, set[str]]" = defaultdict(set)
+
+        for edge in self._edges:
+            if edge.get("dead"):
+                continue
+            s, o = find(edge["s"]), find(edge["o"])
+            self._canon[edge["s"]], self._canon[edge["o"]] = s, o
+            self._adj[s].add(o)
+            self._adj[o].add(s)
+            self._out[s].append(edge)
+            if edge["src"]:
+                self._src[s].add(edge["src"])
+                self._src[o].add(edge["src"])
+            for name in (edge["s"], edge["o"]):
+                node = find(name)
+                for word in _W.findall(name.lower()):
+                    # The same stemmer the retriever uses. Two tokenizers
+                    # would let the graph find entities the lexical index
+                    # cannot then score, and nothing would say so.
+                    self._tok[_stem(word)].add(node)
+        self._find = find
+        self._dirty = False
+
+    def _index(self):
+        if self._dirty:
+            self._build()
+
+    def canonical(self, name: str) -> str:
+        self._index()
+        return self._find(name)
+
+    # ── reading ──────────────────────────────────────────────────────────
+    def mentions(self, query: str) -> "set[str]":
+        """Nodes whose name shares a stemmed word with the query."""
+        self._index()
+        out: "set[str]" = set()
+        for word in _W.findall(query.lower()):
+            out |= self._tok.get(_stem(word), set())
+        return out
+
+    def neighbours(self, entity: str, hops: int = 1) -> "set[str]":
+        """Everything reachable within ``hops`` edges, excluding the start."""
+        self._index()
+        seen = {self._find(entity)}
+        frontier = set(seen)
+        for _ in range(max(0, hops)):
+            nxt: "set[str]" = set()
+            for node in frontier:
+                nxt |= self._adj.get(node, set())
+            frontier = nxt - seen
+            seen |= frontier
+        return seen - {self._find(entity)}
+
+    def edges_of(self, entity: str) -> "list[dict]":
+        self._index()
+        return list(self._out.get(self._find(entity), ()))
+
+    def sources_for(self, entity: str, hops: int = 0) -> "set[str]":
+        """
+        Locators for an entity and, optionally, its neighbourhood.
+
+        This is the join back to a corpus: hand the result to a
+        ``Knowledge`` store and the answer is the passage the edge came from
+        rather than a sentence the graph made up about it.
+        """
+        self._index()
+        nodes = {self._find(entity)} | (self.neighbours(entity, hops) if hops else set())
+        out: "set[str]" = set()
+        for node in nodes:
+            out |= self._src.get(node, set())
+        return out
+
+    def path_between(self, a: str, b: str, max_hops: int = 3) -> "list[str] | None":
+        """The shortest chain of entities from one to the other, if any."""
+        self._index()
+        start, goal = self._find(a), self._find(b)
+        if start == goal:
+            return [start]
+        seen, queue = {start}, [[start]]
+        for _ in range(max_hops):
+            nxt = []
+            for chain in queue:
+                for node in self._adj.get(chain[-1], set()):
+                    if node == goal:
+                        return chain + [node]
+                    if node not in seen:
+                        seen.add(node)
+                        nxt.append(chain + [node])
+            queue = nxt
+            if not queue:
+                break
+        return None
+
+    # ── shape ────────────────────────────────────────────────────────────
+    def manifest(self) -> dict:
+        """
+        What a reader needs to decide whether to trust this.
+
+        Carried with a pack rather than alongside it, because the two get
+        separated. What is deliberately absent is any quality figure the pack
+        asserts about itself — those belong to a measurement someone ran, and
+        a self-reported score is not one.
+        """
+        self._index()
+        live = [e for e in self._edges if not e.get("dead")]
+        return {"version": VERSION,
+                "edges": len(live),
+                "tombstones": len(self._edges) - len(live),
+                "aliases": len(self._aliases),
+                "entities": len({self._find(e["s"]) for e in live}
+                                | {self._find(e["o"]) for e in live}),
+                "relations": sorted({e["p"] for e in live}),
+                "with_quote": sum(1 for e in live if e["q"]),
+                "with_source": sum(1 for e in live if e["src"])}
+
+    def __len__(self) -> int:
+        return sum(1 for e in self._edges if not e.get("dead"))
+
+    def __iter__(self) -> "Iterator[dict]":
+        yield from (dict(e) for e in self._edges if not e.get("dead"))
+
+    def __repr__(self) -> str:
+        return f"Graph({str(self.path)!r}, {len(self)} edges)"
+
+    def _next_seq(self) -> int:
+        return max((int(e.get("seq", -1)) for e in self._edges), default=-1) + 1
+
+
+# ── the logs ─────────────────────────────────────────────────────────────────
+
+def _read(path: Path) -> "Iterator[dict]":
+    if not path.exists():
+        return
+    with path.open(encoding="utf-8") as fh:
+        for line in fh:
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                yield json.loads(line)
+            except json.JSONDecodeError:
+                continue          # a line a crash left half-written
+
+
+def _append(path: Path, rows: "list[dict]") -> None:
+    if not rows:
+        return
+    with path.open("a", encoding="utf-8") as fh:
+        for row in rows:
+            fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+
+def _rewrite(path: Path, rows: "list[dict]") -> None:
+    """Only for forgetting: the one operation an append cannot express."""
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    with tmp.open("w", encoding="utf-8") as fh:
+        for row in rows:
+            fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+    tmp.replace(path)
