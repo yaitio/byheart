@@ -344,6 +344,49 @@ class Graph:
             out |= self._src.get(node, set())
         return out
 
+    def communities(self, relations: "tuple[str, ...] | None" = None
+                    ) -> "list[set[str]]":
+        """
+        Groups of entities joined by a chain of edges, largest first.
+
+        Connected components, which is the cheapest useful clustering and the
+        one that needs no parameter to argue about. An aggregate question — how
+        did a thing change across the corpus — is nearly always a question
+        about one of these: on the RFC series the components come out as DNS,
+        LDAP, HTTP, TLS and MIME, without anyone naming them.
+
+        ``relations`` restricts which edges hold a component together. Passing
+        the asserted ones keeps the components meaningful; letting citations in
+        merges everything into one, since every document eventually cites
+        every other.
+        """
+        self._index()
+        adj: "dict[str, set[str]]" = defaultdict(set)
+        for edge in self._edges:
+            if edge.get("dead"):
+                continue
+            if relations and edge["p"] not in relations:
+                continue
+            s, o = self._find(edge["s"]), self._find(edge["o"])
+            adj[s].add(o)
+            adj[o].add(s)
+
+        seen: "set[str]" = set()
+        out: "list[set[str]]" = []
+        for node in adj:
+            if node in seen:
+                continue
+            stack, group = [node], set()
+            while stack:
+                cur = stack.pop()
+                if cur in seen:
+                    continue
+                seen.add(cur)
+                group.add(cur)
+                stack.extend(adj[cur] - seen)
+            out.append(group)
+        return sorted(out, key=len, reverse=True)
+
     def path_between(self, a: str, b: str, max_hops: int = 3) -> "list[str] | None":
         """The shortest chain of entities from one to the other, if any."""
         self._index()

@@ -116,6 +116,8 @@ def main() -> None:
     ap.add_argument("--holdout", action="store_true")
     ap.add_argument("-k", type=int, default=10)
     ap.add_argument("--hops", type=int, default=1)
+    ap.add_argument("--no-communities", action="store_true",
+                    help="walk only; skip widening into the subject area")
     ap.add_argument("--all-edges", action="store_true",
                     help="follow citations too, not only asserted relations")
     args = ap.parse_args()
@@ -153,7 +155,8 @@ def main() -> None:
         # solved (6 → 3 of 20): a "see also" is not a claim, and treating it as
         # one answers "what replaced this" with whatever happened to be cited.
         rels = None if args.all_edges else ("obsoletes", "updates")
-        corpus = Corpus(store, Graph(graph_path), hops=args.hops, relations=rels)
+        corpus = Corpus(store, Graph(graph_path), hops=args.hops, relations=rels,
+                        communities=not args.no_communities)
         withg = score(graph_arm(corpus, args.k), questions)
         table(f"with the graph — {len(corpus.graph)} edges, {args.hops} hop(s), "
               f"{'all relations' if args.all_edges else 'asserted relations only'}, "

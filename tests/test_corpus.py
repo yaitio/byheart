@@ -161,3 +161,56 @@ def test_reading_makes_no_model_call(parts, monkeypatch):
     c = Corpus(k, g, relations=("obsoletes",))
     assert c.search("DOC 1 Foo header replacement", k=5)
     assert c("what replaced DOC 1?") is not None
+
+
+# ── widening into the subject area (phase 4) ─────────────────────────────────
+
+def test_communities_are_the_graphs_own_components(parts):
+    k, g = parts
+    # DOC 1 and DOC 2 are joined by an obsoletes edge; DOC 9 only by a
+    # citation, so it is its own subject area under the asserted relations.
+    groups = g.communities(relations=("obsoletes",))
+    assert {"DOC 1", "DOC 2"} in groups
+    assert all("DOC 9" not in grp for grp in groups)
+
+
+def test_citations_would_merge_every_community_into_one(parts):
+    k, g = parts
+    assert len(g.communities(relations=None)) == 1
+
+
+def test_widening_is_anchored_on_what_retrieval_already_found(parts):
+    """
+    The router is the fine level, not a descriptor.
+
+    Matching a question against a community descriptor was tried and is a bad
+    router: a descriptor made of every section title runs to thousands of
+    words and a small unrelated community wins on a coincidence. Measured on
+    the real corpus, a question about HTTP 3xx status codes selected WebDAV,
+    the renaming of 413 selected NTP, and replay attacks selected IPsec.
+    Anchoring on the passages plain retrieval already found cannot do that:
+    the evidence for the choice is a passage that matched.
+    """
+    k, g = parts
+    c = Corpus(k, g, relations=("obsoletes",), communities=True)
+    anchors = [{"source": "DOC 1 §2 The Foo header"}]
+    got = [d["source"] for d in c._through_communities("Foo header", 5, anchors)]
+    assert any(s.startswith("DOC 2") for s in got)     # widened to the successor
+    assert not any(s.startswith("DOC 9") for s in got)  # not into a stranger
+
+
+def test_nothing_to_anchor_on_means_no_widening(parts):
+    # An empty anchor list means "find them yourself"; a query that matches
+    # nothing is what genuinely leaves the router with no evidence, and it
+    # must then widen into nothing rather than into an arbitrary community.
+    k, g = parts
+    c = Corpus(k, g, relations=("obsoletes",), communities=True)
+    assert k.search("zzzz qqqq wwww") == []
+    assert c._through_communities("zzzz qqqq wwww", 5) == []
+
+
+def test_widening_still_returns_passages(parts):
+    k, g = parts
+    c = Corpus(k, g, relations=("obsoletes",), communities=True)
+    for d in c.search("Foo header", k=5):
+        assert d["text"] in [p["text"] for p in PASSAGES]

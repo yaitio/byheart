@@ -48,7 +48,9 @@ class Corpus:
     """
 
     def __init__(self, knowledge, graph=None, *, k: int = 10, hops: int = 1,
-                 relations: "tuple[str, ...] | None" = None) -> None:
+                 relations: "tuple[str, ...] | None" = None,
+                 communities: bool = False,
+                 descriptors: "dict[int, str] | None" = None) -> None:
         self.knowledge = knowledge
         self.graph = graph
         self.k = k
@@ -58,6 +60,22 @@ class Corpus:
         # answers "what replaced this" with whatever the document happened to
         # mention. None means all of them.
         self.relations = tuple(relations) if relations else None
+
+        # A second, coarser way in, for questions no single passage answers.
+        # The graph's connected components are subject areas — on the RFC
+        # series they come out as DNS, LDAP, HTTP, TLS and MIME with nobody
+        # naming them — and a question about how something changed across a
+        # corpus is nearly always a question about one of those.
+        #
+        # `descriptors` is the hook for community summaries someone paid a
+        # model to write. It is not needed for the routing (see
+        # `_through_communities`), and whatever routes, what comes back is
+        # always source passages: a synthesised answer scores zero on evidence
+        # recall and breaks the memory's admission test besides.
+        self.communities = communities
+        self._descriptors = descriptors
+        self._groups: "list[set[str]] | None" = None
+        self._desc_index = None
 
     # ── reading ──────────────────────────────────────────────────────────
     def search(self, query: str, k: "int | None" = None) -> "list[dict]":
@@ -69,6 +87,10 @@ class Corpus:
         seen = {d.get("source") for d in found}
         extra = [d for d in self._through_graph(query, k)
                  if d.get("source") not in seen]
+        if self.communities:
+            seen |= {d.get("source") for d in extra}
+            extra += [d for d in self._through_communities(query, k, found)
+                      if d.get("source") not in seen]
 
         # Lexical hits first, then what the walk added. Not a ranking — the
         # memory rescores every candidate against the conversation in a single
@@ -117,6 +139,72 @@ class Corpus:
                 if any(str(d.get("source", "")).startswith(e) for e in reached)
                 or d.get("source") in locators]
         return _rank(pool, query, self.knowledge, k)
+
+    # ── the coarse way in ────────────────────────────────────────────────
+    def _build_communities(self) -> None:
+        """
+        One descriptor per community, and the passages under each.
+
+        The descriptor index is built only for callers who supply summaries;
+        the routing that actually works needs none — see
+        `_through_communities`. Titles are kept as its default so a supplied
+        descriptor and a free one are ranked the same way.
+        """
+        from .memory import BM25
+        self._groups = self.graph.communities(relations=self.relations)
+        self._members: "list[list[dict]]" = []
+        texts = []
+        for i, group in enumerate(self._groups):
+            docs = [d for d in self.knowledge
+                    if any(str(d.get("source", "")).startswith(e) for e in group)]
+            self._members.append(docs)
+            if self._descriptors and i in self._descriptors:
+                texts.append(self._descriptors[i])
+            else:
+                # Titles only — the body would drown the subject in prose and
+                # make every community match every question.
+                titles = {str(d.get("source", "")).split("§", 1)[-1] for d in docs}
+                texts.append(" ".join(sorted(titles)))
+        self._desc_index = BM25().fit(texts)
+
+    def _through_communities(self, query: str, k: int,
+                             anchors: "list[dict] | None" = None) -> "list[dict]":
+        """
+        Widen from where the question already landed.
+
+        Matching a question against a community *descriptor* was tried and is
+        a bad router: a descriptor made of every section title a community
+        carries runs to thousands of words, any specific match dissolves in
+        it, and a small unrelated community wins on a coincidence. Measured —
+        a question about HTTP 3xx status codes selected WebDAV, one about the
+        renaming of 413 selected NTP, one about replay attacks selected IPsec.
+
+        The fine level is the better router. The passages plain retrieval
+        already found say which subject area the question is in, and the
+        community those passages sit in is the one to widen into. It needs no
+        descriptor, no model and no parameter, and it cannot pick a community
+        that has nothing to do with the question, because the evidence for the
+        choice is a passage that matched.
+        """
+        if self.graph is None:
+            return []
+        if self._groups is None:
+            self._build_communities()
+        anchors = anchors or self.knowledge.search(query, k=k)
+        if not anchors:
+            return []
+
+        votes: "dict[int, int]" = {}
+        for doc in anchors:
+            src = str(doc.get("source", ""))
+            for i, group in enumerate(self._groups):
+                if any(src.startswith(e) for e in group):
+                    votes[i] = votes.get(i, 0) + 1
+                    break
+        if not votes:
+            return []
+        best = max(votes, key=votes.get)
+        return _rank(self._members[best], query, self.knowledge, k)
 
     def _walk(self, entity: str) -> "list[dict]":
         edges = list(self.graph.edges_of(entity))
