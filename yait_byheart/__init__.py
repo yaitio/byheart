@@ -45,9 +45,22 @@ two helped only where a question shared little vocabulary with its answer
 (+0.037, 3.2 sigma) while hurting where it shared a lot (-0.026, -2.6 sigma),
 netting zero. It was removed after that measurement.
 
-The one case it would be needed for is the one nothing here has measured: a
-corpus in more than one language, where lexical matching is not weak but
-impossible — the Russian word for "memory" shares not one character with it.
+The one case it is needed for is a corpus and a query in different languages,
+and that one is now measured rather than argued. Same corpus, same gold
+passages, same top-k, only the language of the question changing: English
+0.714 evidence recall, Russian **0.143**, thirteen paired wins to one,
+p = 0.0018.
+
+The aggregate understates it. Split by whether the Russian question happened
+to contain a Latin identifier at all:
+
+    with a Latin token (gzip, Content-Range, …)   3 of 15 found anything
+    without one                                   **0 of 6**
+
+Russian words contribute nothing. What little the Russian arm scores is
+carried entirely by the untranslatable identifiers embedded in the question,
+so lexical matching across scripts does not degrade — it is absent, and this
+is the one place a vector index has an argument that survives a number.
 """
 
 __version__ = "0.1.1"
