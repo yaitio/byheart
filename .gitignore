@@ -35,3 +35,7 @@ eval/data/rfc_questions.json
 # Document summaries: written by gpt-oss-120b, rebuildable by eval/summarise.py
 eval/data/rfc_summaries.jsonl
 eval/data/phase4_results.txt
+
+# LOCOMO graph: extracted by a model, rebuildable by eval/extract_locomo.py
+eval/data/locomo_edges*.jsonl
+eval/data/locomo_results.txt
