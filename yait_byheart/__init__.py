@@ -69,7 +69,8 @@ from ._time import resolve as resolve_time                        # noqa: F401
 from .corpus import Corpus                                        # noqa: F401
 from .graph import Graph                                          # noqa: F401
 from .knowledge import Knowledge, doc_id                          # noqa: F401
+from . import pack                                                # noqa: F401
 from .memory import BM25, DERIVED, SAID, SUPPLIED, Memory         # noqa: F401
 
-__all__ = ["Memory", "Knowledge", "Graph", "Corpus", "BM25", "resolve_time", "doc_id",
+__all__ = ["Memory", "Knowledge", "Graph", "Corpus", "pack", "BM25", "resolve_time", "doc_id",
            "SAID", "SUPPLIED", "DERIVED"]
