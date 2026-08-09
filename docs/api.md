@@ -216,3 +216,55 @@ assert mem.stats["segment_calls"] == 0     # nothing here calls a model
 
 One conversation, one `Memory`, one thread. Two threads appending interleave
 the boundary bookkeeping. This is the natural shape anyway.
+
+---
+
+# Sources beside the conversation
+
+Full guide with the measurements behind it: [knowledge.md](knowledge.md).
+
+## `Knowledge(where="memory", *, k=10)`
+
+A document store with lexical retrieval. `where` is a path, or `"memory"` to
+keep it in process. Documents are `{"text": ..., "source": ...}`.
+
+| | |
+|---|---|
+| `add(docs, *, batch=500)` | accepts an iterable **or another `Knowledge`** — that is how a corpus moves between backings |
+| `search(query, k=None)` | documents, no scores; a store's job is recall |
+| `delete(doc_ids)` · `close()` | |
+| `len(k)` · `iter(k)` · `k(query)` | iteration is the migration primitive |
+| `doc_id(text, source="")` | the identifier, if you need to compute one yourself |
+
+## `Graph(path)`
+
+Edges and aliases in two append-only logs; every index rebuilt from them.
+The alias log sits beside the edge log with `.aliases` before the suffix.
+
+| | |
+|---|---|
+| `add(edges)` | `{"s", "p", "o", "src", "q", "c", "qual", "rank"}` — only the first three required |
+| `alias(alias, of, *, src="", c=1.0, retract=False)` | appends; identity is a union-find at read time |
+| `forget(src)` | retires every edge from a source and erases its quotes, leaving a tombstone |
+| `mentions(query, share=0.1, k=32)` | where a walk starts — ranked by word rarity, best `k` kept |
+| `neighbours(entity, hops=1)` | one hop reaches 14 % of a corpus, two reach 70 % |
+| `edges_of(entity, direction="both")` · `sources_for(entity, hops=0)` | |
+| `canonical(name)` · `path_between(a, b, max_hops=3)` | |
+| `communities(relations=None)` | connected components under chosen relations |
+| `manifest()` | counts and digests, for a pack |
+
+## `Corpus(knowledge, graph=None, *, k=10, hops=1, relations=None, communities=False)`
+
+The store and its graph read together. `search` returns lexical hits first,
+then what the walk added, up to `k * 2` — **the walk gets a budget of its own**,
+because a hybrid capped at `k` cannot show a graph contributing anything.
+
+`relations=` restricts the walk to asserted relations. It matters: a walk that
+cannot tell an assertion from a mention drags in citations.
+
+## `pack`
+
+| | |
+|---|---|
+| `pack.write(path, graph, *, corpus=None, about="")` | four files; omit quotes for an index-only pack |
+| `pack.read(path, into=None)` · `pack.verify(path, expect="")` · `pack.digest_of(path)` | the digest chains over the manifest, so a removed record is caught |

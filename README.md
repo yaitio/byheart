@@ -8,10 +8,16 @@ verbatim — what reaches the model is the dialogue's own words, selected, never
 paraphrased. Nothing is lost at ingest, because nothing is extracted at ingest.
 
 ```
-~400 lines of code      stdlib only: math, re, datetime
+~900 lines of code      stdlib only: math, re, datetime, sqlite3
 0 model calls           at ingest and at composition
 0 infrastructure        no server, no vector store, no embeddings
 ```
+
+Beside the dialogue it can hold **sources** — a corpus, and optionally a graph
+over it — under the same two rules: nothing extracted at ingest, no model
+called to read. That is another ~1 400 lines and it is optional; see
+[docs/knowledge.md](docs/knowledge.md), which also says plainly **when a graph
+does not pay for itself**.
 
 ## Install
 
@@ -34,6 +40,17 @@ result = mem.compose("what did we decide about pricing?")
 result["messages"]      # ready for any provider, in the universal format
 result["stable_upto"]   # cache breakpoint: everything up to here repeats
                         # verbatim between turns — mark it and pay a tenth
+```
+
+Sources go in the same way, and compose the same way:
+
+```python
+from yait_byheart import Knowledge
+
+books = Knowledge("books.db")                     # SQLite FTS5, or "memory"
+books.add([{"text": "...", "source": "atlas#p1"}])
+
+mem = Memory(budget=20_000, external=books)       # rule 4 decides what enters
 ```
 
 `compose` returns a plain messages array, so it drops into any framework and
@@ -73,6 +90,7 @@ at ingest — *"I ran the race last Saturday"* becomes *"… last Saturday
 | [docs/prompt-cache.md](docs/prompt-cache.md) | `stable_upto`, wiring it to a provider, when to rebuild |
 | [docs/concepts.md](docs/concepts.md) | turns, units, budget, and the four rules |
 | [docs/external-sources.md](docs/external-sources.md) | consulting a corpus beside the conversation |
+| [docs/knowledge.md](docs/knowledge.md) | `Knowledge`, `Graph`, `Corpus`, `pack` — and when a graph pays for itself |
 | [docs/benchmarks.md](docs/benchmarks.md) | every number, how to reproduce it, and the limits |
 
 ## Measured
@@ -107,12 +125,22 @@ hold.
   price once.
 - **Benchmarked on one model pair** (Haiku answering, Sonnet judging), 385 of
   1 536 LoCoMo questions, stepped with pre-registered stopping rules.
+- **The graph is not a default, and mostly should not be switched on.**
+  Measured on two document corpora: it beats lexical search by seventeen points
+  where the corpus declares its own relations (300 RFCs, `Obsoletes:` headers,
+  paired 20–1) and loses by ten where a model had to extract them (609 news
+  articles, 8–115). Three plausible repairs — a closed relation vocabulary, a
+  stronger extractor, canonicalised entity names — were each measured and none
+  closes the gap. Two cheap measurements decide it for your corpus before you
+  spend anything: [docs/knowledge.md](docs/knowledge.md#when-a-graph-pays-for-itself).
 - **Not thread-safe.** One conversation, one `Memory`, one thread.
 
 ## Repository
 
 ```
-yait_byheart/  the package — memory.py, _time.py, ~400 lines of code
-tests/         47 tests, including the live-usage path no bench covers
+yait_byheart/  memory.py and _time.py — the dialogue memory, ~900 lines
+               knowledge.py, graph.py, corpus.py, pack.py — sources, ~1 400
+tests/         148 tests, including the live-usage path no bench covers
 eval/          every benchmark, the measurement protocol, raw result traces
+researches/    full studies: protocol, raw per-question rows, figures
 ```
