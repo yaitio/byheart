@@ -46,7 +46,8 @@ from run_anchor import load, turns_of, SEED                   # noqa: E402
 
 LOCOMO = HERE / "data" / "locomo10.json"
 STORE = HERE / "data" / "mem0_locomo"
-ENV = Path("/Users/suhamera/Documents/Development/aichain/.env")
+ENV = Path(os.environ.get("BYHEART_ENV_FILE",
+                      Path.home() / "Documents/Development/aichain/.env"))
 
 
 def env(name: str) -> str:

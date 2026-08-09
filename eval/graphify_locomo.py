@@ -41,9 +41,11 @@ from run_anchor import load, turns_of, SEED                # noqa: E402
 
 LOCOMO = HERE / "data" / "locomo10.json"
 WORK = HERE / "data" / "graphify_locomo"
-BIN = Path("/Users/suhamera/Documents/Development/aichain/temp/graphify"
-           "/.venv/bin/graphify")
-ENV = Path("/Users/suhamera/Documents/Development/aichain/.env")
+BIN = Path(os.environ.get("GRAPHIFY_BIN",
+           Path.home() / "Documents/Development/aichain/temp/graphify"
+                         "/.venv/bin/graphify"))
+ENV = Path(os.environ.get("BYHEART_ENV_FILE",
+                      Path.home() / "Documents/Development/aichain/.env"))
 TURN = re.compile(r"\[(D\d+:\d+)\]")
 
 

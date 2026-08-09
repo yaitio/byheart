@@ -44,9 +44,11 @@ from yait_byheart import Corpus, Graph, Knowledge           # noqa: E402
 STORE = HERE / "data" / "rfc.db"
 GRAPH = HERE / "data" / "rfc.graph.jsonl"
 WORK = HERE / "data" / "graphify_rfc"
-BIN = Path("/Users/suhamera/Documents/Development/aichain/temp/graphify"
-           "/.venv/bin/graphify")
-ENV = Path("/Users/suhamera/Documents/Development/aichain/.env")
+BIN = Path(os.environ.get("GRAPHIFY_BIN",
+           Path.home() / "Documents/Development/aichain/temp/graphify"
+                         "/.venv/bin/graphify"))
+ENV = Path(os.environ.get("BYHEART_ENV_FILE",
+                      Path.home() / "Documents/Development/aichain/.env"))
 OUT = HERE / "results" / "a1_three_engines.md"
 SRC = re.compile(r"src=(rfc\d+)\.txt")
 

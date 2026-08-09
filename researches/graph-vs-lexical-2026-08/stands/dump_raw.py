@@ -42,8 +42,9 @@ from yait_byheart import Corpus, Graph, Knowledge           # noqa: E402
 
 RAW = ROOT / "raw"
 DATA = REPO / "eval" / "data"
-BIN = Path("/Users/suhamera/Documents/Development/aichain/temp/graphify"
-           "/.venv/bin/graphify")
+BIN = Path(os.environ.get("GRAPHIFY_BIN",
+           Path.home() / "Documents/Development/aichain/temp/graphify"
+                         "/.venv/bin/graphify"))
 UNITS = 10
 SEED = 20260806
 
@@ -54,7 +55,8 @@ def recall(found, gold) -> float:
 
 
 def env() -> dict:
-    p = Path("/Users/suhamera/Documents/Development/aichain/.env")
+    p = Path(os.environ.get("BYHEART_ENV_FILE",
+                        Path.home() / "Documents/Development/aichain/.env"))
     for line in p.read_text().splitlines():
         line = line.strip()
         kv = line[7:] if line.startswith("export ") else line

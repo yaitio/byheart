@@ -43,3 +43,17 @@ that test, and each failure looked like a result.
 **$11.48** in total, of which $9.00 went on the most expensive extractor and
 bought the second-worst graph. Every retrieval measurement was free; what the study actually cost was
 a day spent reading numbers produced by our own broken code.
+
+## Running any of this elsewhere
+
+Two paths are not the repository's to know. Both default to where they sit on
+the machine this was measured on, and both are overridable:
+
+```bash
+export BYHEART_ENV_FILE=/path/to/.env        # holds OPENROUTER_API_KEY
+export GRAPHIFY_BIN=/path/to/graphify        # only for the competitor arms
+```
+
+Corpora are not redistributed — `eval/data/README.md` says where they come
+from. Extracted edge logs are gitignored and rebuilt by
+`stands/extract_*.py`; the manifest lists what each cost.

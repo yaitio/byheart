@@ -46,12 +46,14 @@ GP.write_text(json.dumps({"directed":False,"multigraph":False,"graph":{},
 print(f"our graph in their format: {len(nodes)} nodes, {len(links)} edges ($0)", flush=True)
 
 def env():
-    for l in Path("/Users/suhamera/Documents/Development/aichain/.env").read_text().splitlines():
+    for l in Path(os.environ.get("BYHEART_ENV_FILE",
+                             Path.home() / "Documents/Development/aichain/.env")).read_text().splitlines():
         l=l.strip(); kv=l[7:] if l.startswith("export ") else l
         if kv.split("=",1)[0].strip()=="OPENROUTER_API_KEY":
             return {**os.environ,"OPENAI_API_KEY":kv.split("=",1)[1].strip().strip('"').strip("'"),
                     "OPENAI_BASE_URL":"https://openrouter.ai/api/v1","OPENAI_MODEL":"openai/gpt-oss-120b"}
-E=env(); BIN="/Users/suhamera/Documents/Development/aichain/temp/graphify/.venv/bin/graphify"
+E=env(); BIN=os.environ.get("GRAPHIFY_BIN", str(Path.home() /
+    "Documents/Development/aichain/temp/graphify/.venv/bin/graphify"))
 
 def titles(rows,n=UNITS):
     out=[]

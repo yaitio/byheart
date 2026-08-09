@@ -56,9 +56,11 @@ from mhrag import load_corpus, load_queries                 # noqa: E402
 from stand_a1 import recall                                 # noqa: E402
 
 WORK = HERE / "data" / "graphify_mhrag"
-BIN = Path("/Users/suhamera/Documents/Development/aichain/temp/graphify"
-           "/.venv/bin/graphify")
-ENV = Path("/Users/suhamera/Documents/Development/aichain/.env")
+BIN = Path(os.environ.get("GRAPHIFY_BIN",
+           Path.home() / "Documents/Development/aichain/temp/graphify"
+                         "/.venv/bin/graphify"))
+ENV = Path(os.environ.get("BYHEART_ENV_FILE",
+                      Path.home() / "Documents/Development/aichain/.env"))
 OUT = HERE / "results" / "a2_graphify.md"
 SRC = re.compile(r"src=(art\d+)\.txt")
 

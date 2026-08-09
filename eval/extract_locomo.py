@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 import threading
@@ -66,7 +67,8 @@ Session:
 
 
 def key() -> str:
-    for line in open(Path.home() / "Documents/Development/aichain/.env"):
+    for line in open(Path(os.environ.get("BYHEART_ENV_FILE",
+                        Path.home() / "Documents/Development/aichain/.env"))):
         line = line.strip()
         kv = line[7:] if line.startswith("export ") else line
         if kv.split("=", 1)[0].strip() == "OPENROUTER_API_KEY":

@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 import threading
@@ -70,7 +71,8 @@ Article:
 
 
 def key() -> str:
-    env = Path("/Users/suhamera/Documents/Development/aichain/.env")
+    env = Path(os.environ.get("BYHEART_ENV_FILE",
+                          Path.home() / "Documents/Development/aichain/.env"))
     for line in env.read_text().splitlines():
         line = line.strip()
         kv = line[7:] if line.startswith("export ") else line
