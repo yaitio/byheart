@@ -1,0 +1,19 @@
+609 articles · 6.81M characters
+≈ 1.88M in, 0.73M out → ≈ $0.20 on openai/gpt-5.6-terra
+606 to extract, 3 already on disk → /Users/suhamera/Documents/Development/yait-memory/eval/data/mhrag_edges_terra.jsonl
+
+  50/606  kept 1979  dropped 0  33s
+  100/606  kept 4619  dropped 0  61s
+  150/606  kept 6949  dropped 0  87s
+  200/606  kept 9086  dropped 0  116s
+  250/606  kept 11827  dropped 0  145s
+  300/606  kept 13836  dropped 0  167s
+  350/606  kept 16026  dropped 0  197s
+  400/606  kept 17925  dropped 0  225s
+  450/606  kept 20174  dropped 0  252s
+  500/606  kept 22023  dropped 0  278s
+  550/606  kept 24176  dropped 0  304s
+  600/606  kept 26395  dropped 0  332s
+  606/606  kept 26924  dropped 0  428s
+
+done. 26924 edges kept, 0 dropped as unattributable

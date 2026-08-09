@@ -1,0 +1,43 @@
+609 articles, 12 at a time, model openai/gpt-oss-120b
+  ! art28:  empty — extraction produced no nodes. Possible causes: all files skipped, binary-only corpus, or LLM returned no edges.
+  50/609
+  ! art81: ai' (1 uncached files) - see per-chunk errors above. If you see 'requires the X package', run `pip install X` and retry.
+  ! art97:  empty — extraction produced no nodes. Possible causes: all files skipped, binary-only corpus, or LLM returned no edges.
+  100/609
+  150/609
+  200/609
+Traceback (most recent call last):
+  File "/Users/suhamera/Documents/Development/yait-memory/eval/stand_a2_graphify.py", line 201, in <module>
+    per[i] = recall(got, gold)
+^^^^^^^^^^^^^^^^
+  File "/Users/suhamera/Documents/Development/yait-memory/eval/stand_a2_graphify.py", line 120, in build
+    print(f"{len(arts)} articles, {workers} at a time, model {MODEL}",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/suhamera/Documents/Development/yait-memory/eval/stand_a2_graphify.py", line 108, in one
+    if (stage / "graphify-out" / "graph.json").exists():
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 2114, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 1253, in _check_timeout
+    raise TimeoutExpired(
+subprocess.TimeoutExpired: Command '['/Users/suhamera/Documents/Development/aichain/temp/graphify/.venv/bin/graphify', '.', '--backend', 'openai']' timed out after 900 seconds

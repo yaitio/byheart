@@ -1,0 +1,4 @@
+arm                               contributed    share  mean added
+free                               198     99%             4.04
+typed                          199    100%             3.94
+typed + bridge filter                  20     10%             0.12

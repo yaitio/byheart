@@ -1,0 +1,6 @@
+Of 816 inference questions, BM25 leaves 490 incomplete.
+483 of those have at least one gold article found and at least one lost.
+
+  the connecting entity is spelled IDENTICALLY      476   98.6%
+  the connecting entity is spelled DIFFERENTLY        0    0.0%   <- the only niche a graph must own
+  no shared entity at all                             7    1.4%

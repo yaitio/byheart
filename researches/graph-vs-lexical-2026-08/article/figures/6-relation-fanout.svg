@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" role="img" aria-label="relation fan-out">
+<rect width="760" height="320" fill="#ffffff"/>
+<text x="40" y="44" font-size="17" fill="#1b1f24" text-anchor="start" font-weight="600">The test to run on your own corpus: how many documents does one edge lead to?</text>
+<text x="40" y="68" font-size="13" fill="#6a737d" text-anchor="start" font-weight="400">a walk along a nearly one-to-one relation narrows; along a many-to-many relation it merely gathers</text>
+<text x="40" y="120" font-size="13" fill="#1b1f24" text-anchor="start" font-weight="600">RFC · obsoletes / updates</text>
+<rect x="40" y="128" width="480" height="24" fill="#e3e6ea"/>
+<rect x="40" y="128" width="3.2" height="24" fill="#1a7f4f"/>
+<text x="532" y="145" font-size="13" fill="#1a7f4f" text-anchor="start" font-weight="700">2 of 300</text>
+<text x="40" y="174" font-size="12" fill="#6a737d" text-anchor="start" font-weight="400">150× narrowing — build the graph</text>
+<text x="40" y="216" font-size="13" fill="#1b1f24" text-anchor="start" font-weight="600">News · mentions an entity</text>
+<rect x="40" y="224" width="480" height="24" fill="#e3e6ea"/>
+<rect x="40" y="224" width="61.0" height="24" fill="#c0392b"/>
+<text x="532" y="241" font-size="13" fill="#c0392b" text-anchor="start" font-weight="700">77 of 606</text>
+<text x="40" y="270" font-size="12" fill="#6a737d" text-anchor="start" font-weight="400">8× narrowing — do not</text>
+</svg>

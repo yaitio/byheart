@@ -1,0 +1,14 @@
+typed graph: 8175 edges, 8146 nodes, 25 relation types
+  outside the registry: 1 types, 1 edges  → GATE PASSED
+  untyped, for comparison: 25523 edges, 21569 nodes, 12417 types
+  bridge nodes (in >1 edge): 2410 of 8146
+
+A2.5 · MultiHop-RAG · 816 questions · 10 articles per answer
+
+  arm                              recall   fully     ≥1   vs BM25        p
+  our BM25                            0.749    0.400  0.991     0–0     1.0000
+  our graph (free vocabulary)                0.648    0.268  0.971     8–115   0.0000
+  our TYPED graph             0.622    0.262  0.949    11–123   0.0000
+  typed + bridge filter      0.748    0.397  0.991     1–3     0.6250
+  · control: oracle                            1.000    1.000  1.000   490–0     0.0000
+  · control: noise                               0.015    0.000  0.044     0–326   0.0000

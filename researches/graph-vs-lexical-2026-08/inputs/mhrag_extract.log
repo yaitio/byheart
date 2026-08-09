@@ -1,0 +1,37 @@
+609 articles · 6.81M characters
+≈ 1.88M in, 0.73M out → ≈ $0.20 on openai/gpt-oss-120b
+601 to extract, 8 already on disk → /Users/suhamera/Documents/Development/yait-memory/eval/data/mhrag_edges.jsonl
+
+  50/601  kept 2015  dropped 15  578s
+  100/601  kept 4369  dropped 84  1226s
+  ! In the end, the FTX trial was about the : RuntimeError: no usable triples (finish_reason=stop): '[\n  {"s":"Sam Bank
+  ! ICC World Cup 2023: India at Cricket Wor: RuntimeError: no usable triples (finish_reason=stop): '[\n  {"s":"India","
+  ! NFL roundup: Pats hit new low as Lions r: JSONDecodeError: Expecting value: line 661 column 1 (char 3630)
+  150/601  kept 6393  dropped 99  1803s
+  ! California’s privacy watchdog eyes AI ru: RuntimeError: no usable triples (finish_reason=stop): '[\n  {\n    "s": "C
+  ! Tim Sweeney on Epic’s victory royale ove: JSONDecodeError: Expecting value: line 299 column 1 (char 1639)
+  ! After a Stunning Snub, College Football : IncompleteRead: IncompleteRead(16071 bytes read)
+  200/601  kept 8263  dropped 138  2481s
+  250/601  kept 10713  dropped 158  3027s
+  300/601  kept 12765  dropped 177  3493s
+609 articles · 6.81M characters
+≈ 1.88M in, 0.73M out → ≈ $0.20 on openai/gpt-oss-120b
+280 to extract, 329 already on disk → /Users/suhamera/Documents/Development/yait-memory/eval/data/mhrag_edges.jsonl
+
+  50/280  kept 1782  dropped 98  152s
+  ! MLB free agency tracker: Live updates on: IncompleteRead: IncompleteRead(1771 bytes read)
+  ! Best sports betting promo codes for coll: RuntimeError: no usable triples (finish_reason=stop): '[\n  {"s":"Tennesse
+  100/280  kept 4082  dropped 111  290s
+  ! These Are Our Favorite Walmart Cyber Mon: RuntimeError: no usable triples (finish_reason=error): '[\n  {"s":"Nintend
+  150/280  kept 5963  dropped 113  417s
+  ! M.L.B. Superstar Shohei Ohtani to Sign $: JSONDecodeError: Expecting value: line 419 column 1 (char 2299)
+  200/280  kept 7885  dropped 115  573s
+  ! Some of our favorite devices are on sale: JSONDecodeError: Expecting value: line 345 column 1 (char 1892)
+  250/280  kept 9616  dropped 135  706s
+609 articles · 6.81M characters
+≈ 1.88M in, 0.73M out → ≈ $0.20 on openai/gpt-oss-120b
+8 to extract, 601 already on disk → /Users/suhamera/Documents/Development/yait-memory/eval/data/mhrag_edges.jsonl
+
+  ! These Are Our Favorite Walmart Cyber Mon: RuntimeError: no usable triples (finish_reason=error): '[\n  {"s":"Nintend
+
+done. 506 edges kept, 1 dropped as unattributable

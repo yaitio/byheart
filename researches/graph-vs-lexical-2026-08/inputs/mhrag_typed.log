@@ -1,0 +1,19 @@
+609 articles · 6.81M characters
+≈ 1.88M in, 0.73M out → ≈ $0.20 on openai/gpt-oss-120b
+603 to extract, 6 already on disk → /Users/suhamera/Documents/Development/yait-memory/eval/data/mhrag_edges_typed.jsonl
+
+  50/603  kept 449  dropped 0  79s
+  100/603  kept 1132  dropped 1  161s
+  150/603  kept 2087  dropped 1  242s
+  200/603  kept 2788  dropped 2  323s
+  250/603  kept 3837  dropped 2  399s
+  300/603  kept 4443  dropped 2  472s
+  350/603  kept 5107  dropped 2  545s
+  400/603  kept 5652  dropped 3  614s
+  450/603  kept 6278  dropped 3  690s
+  500/603  kept 6782  dropped 3  762s
+  550/603  kept 7375  dropped 3  838s
+  600/603  kept 8068  dropped 3  911s
+  ! How to choose the best class for you in : RuntimeError: no usable triples (finish_reason=error): '[\n  {"s":"Fighter
+
+done. 8100 edges kept, 3 dropped as unattributable

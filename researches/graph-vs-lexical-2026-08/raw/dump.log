@@ -1,0 +1,17 @@
+A1 · 133 questions · our graph as graphify: 300 nodes, 2577 edges
+  our BM25                       done
+  our graph                      done
+  control: oracle                done
+  control: noise                 done
+  graphify on our edges          done
+  → /Users/suhamera/Documents/Development/yait-memory/researches/graph-vs-lexical-2026-08/raw/a1_rows.jsonl  (665 rows)
+
+A2 · 816 questions · our graph as graphify: 21569 nodes, 25523 edges
+  our BM25                       done
+  our graph                      done
+  control: oracle                done
+  control: noise                 done
+  graphify on our edges          done
+  → /Users/suhamera/Documents/Development/yait-memory/researches/graph-vs-lexical-2026-08/raw/a2_rows.jsonl  (4080 rows)
+
+→ /Users/suhamera/Documents/Development/yait-memory/researches/graph-vs-lexical-2026-08/raw/tables.md

@@ -1,0 +1,19 @@
+609 articles · 6.81M characters
+≈ 1.88M in, 0.73M out → ≈ $0.20 on openai/gpt-5.6-luna
+510 to extract, 99 already on disk → /Users/suhamera/Documents/Development/yait-memory/eval/data/mhrag_edges_luna.jsonl
+
+  50/510  kept 2683  dropped 0  44s
+  100/510  kept 5170  dropped 0  77s
+  150/510  kept 7817  dropped 0  115s
+  200/510  kept 10516  dropped 1  148s
+  250/510  kept 13081  dropped 1  182s
+  300/510  kept 15392  dropped 1  215s
+  350/510  kept 17981  dropped 1  249s
+  400/510  kept 20197  dropped 1  281s
+  ! Apple 16-inch M3 Max MacBook Pro review:: RuntimeError: no usable triples (finish_reason=stop): '[\n  {\n    "s": "A
+  450/510  kept 22605  dropped 1  314s
+  ! Cannabis use in pregnancy linked to smal: RuntimeError: no usable triples (finish_reason=stop): '[\n  {\n    "s": "C
+  500/510  kept 25296  dropped 1  343s
+  ! Palestine’s growing tech industry has be: RuntimeError: no usable triples (finish_reason=stop): '[\n  {\n    "s": "N
+
+done. 25787 edges kept, 1 dropped as unattributable

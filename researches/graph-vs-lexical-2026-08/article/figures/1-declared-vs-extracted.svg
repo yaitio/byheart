@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" role="img" aria-label="declared versus extracted relations">
+<rect width="760" height="400" fill="#ffffff"/>
+<text x="40" y="44" font-size="17" fill="#1b1f24" text-anchor="start" font-weight="600">A graph beats lexical search only where the corpus declares its own relations</text>
+<text x="40" y="68" font-size="13" fill="#6a737d" text-anchor="start" font-weight="400">evidence recall at ten units per arm · same traversal code, same cap, same scorer</text>
+<text x="40" y="102" font-size="13" fill="#1b1f24" text-anchor="start" font-weight="600">RFC — relations declared in headers</text>
+<circle cx="240" cy="98.67669172932331" r="6" fill="#4a5568"/>
+<text x="240" y="82.67669172932331" font-size="14" fill="#4a5568" text-anchor="middle" font-weight="600">0.726</text>
+<text x="240" y="180" font-size="12" fill="#6a737d" text-anchor="middle" font-weight="400">BM25</text>
+<circle cx="560" cy="76.43984962406016" r="6" fill="#1a7f4f"/>
+<text x="560" y="60.43984962406016" font-size="14" fill="#1a7f4f" text-anchor="middle" font-weight="600">0.897</text>
+<text x="560" y="180" font-size="12" fill="#6a737d" text-anchor="middle" font-weight="400">graph</text>
+<line x1="250" y1="98.67669172932331" x2="550" y2="76.43984962406016" stroke="#1a7f4f" stroke-width="2.5"/>
+<text x="592" y="80.43984962406016" font-size="15" fill="#1a7f4f" text-anchor="start" font-weight="700">+0.171</text>
+<text x="592" y="180" font-size="12" fill="#6a737d" text-anchor="start" font-weight="400">paired 20–1</text>
+<text x="40" y="222" font-size="13" fill="#1b1f24" text-anchor="start" font-weight="600">MultiHop-RAG — relations extracted by a model</text>
+<circle cx="240" cy="215.61948529411765" r="6" fill="#4a5568"/>
+<text x="240" y="199.61948529411765" font-size="14" fill="#4a5568" text-anchor="middle" font-weight="600">0.749</text>
+<text x="240" y="300" font-size="12" fill="#6a737d" text-anchor="middle" font-weight="400">BM25</text>
+<circle cx="560" cy="228.81597222222223" r="6" fill="#c0392b"/>
+<text x="560" y="212.81597222222223" font-size="14" fill="#c0392b" text-anchor="middle" font-weight="600">0.648</text>
+<text x="560" y="300" font-size="12" fill="#6a737d" text-anchor="middle" font-weight="400">graph</text>
+<line x1="250" y1="215.61948529411765" x2="550" y2="228.81597222222223" stroke="#c0392b" stroke-width="2.5"/>
+<text x="592" y="232.81597222222223" font-size="15" fill="#c0392b" text-anchor="start" font-weight="700">-0.102</text>
+<text x="592" y="300" font-size="12" fill="#6a737d" text-anchor="start" font-weight="400">paired 8–115</text>
+<text x="40" y="370" font-size="12" fill="#6a737d" text-anchor="start" font-weight="400">Controls on both stands: oracle 1.000, noise ≤ 0.033.</text>
+</svg>

@@ -39,3 +39,33 @@ eval/data/phase4_results.txt
 # LOCOMO graph: extracted by a model, rebuildable by eval/extract_locomo.py
 eval/data/locomo_edges*.jsonl
 eval/data/locomo_results.txt
+
+eval/data/graphify_locomo/
+
+eval/data/mem0_locomo/
+
+# MultiHop-RAG graph: extracted by a model for $0.44, rebuildable by
+# eval/extract_mhrag.py. 10 MB of derived data, same rule as the LOCOMO edges.
+eval/data/mhrag_edges.jsonl
+eval/data/mhrag.graph.jsonl
+eval/data/mhrag*.aliases.jsonl
+eval/data/mhrag_extract.log
+
+# Extractor variants of the MultiHop-RAG graph: derived data, rebuildable by
+# eval/extract_mhrag*.py. Costs are in researches/…/inputs/MANIFEST.md.
+eval/data/mhrag_edges_*.jsonl
+eval/data/mhrag_*.graph.jsonl
+eval/data/mhrag*.aliases.jsonl
+eval/data/mhrag_*.log
+
+# graphify's own builds: their tool's output over our corpora, ~1 GB of
+# per-document graphs, and the runs were abandoned part-way.
+eval/data/graphify_rfc/
+eval/data/graphify_mhrag/
+eval/data/graphify_*_build.log
+
+# Research: the writing, the protocol and the per-question rows are committed —
+# they are the evidence and the repository's own rule is that numbers come from
+# raw. The extracted edge logs are not: 18 MB of derived data, rebuildable by
+# researches/*/stands/extract_*.py for the costs listed in inputs/MANIFEST.md.
+researches/*/inputs/*_edges*.jsonl
