@@ -234,14 +234,38 @@ def _rank(pool: "list[dict]", query: str, knowledge, k: int) -> "list[dict]":
     """
     Order passages the walk reached by how well they answer the question.
 
-    Uses the same retriever the store uses, over the reached passages alone —
-    scoring them inside the whole corpus would put them back in competition
-    with everything the walk deliberately excluded, which is the competition
-    they already lost.
+    **The walk decides who is eligible; the corpus decides how they rank.**
+    This function used to fit a fresh index over the reached passages alone,
+    reasoning that scoring them inside the whole corpus would put them back in
+    a competition they had already lost. That confuses *position* with
+    *weight*. A walk gathers a topically coherent neighbourhood, so inside it
+    the topic's own words appear nearly everywhere and their idf collapses —
+    which is to say the words the question is actually about stop
+    discriminating, exactly where they matter.
+
+    Measured on 300 RFCs: the walk narrows 24 797 passages to 208 and 99 % of
+    the annotated evidence is inside them, yet ranking within that pool
+    returned 0.426 where the same candidates ranked on corpus-wide statistics
+    returned 0.515. Eight points and a wrong conclusion about graphs, from one
+    line.
+
+    The store is asked for a generous ranking and the walk's passages are read
+    off it in that order. If none of them surface — the pool sits below the
+    store's horizon — the old local ranking is the fallback, since a local
+    order beats no order.
     """
     if not pool:
         return []
     from .memory import BM25, _scores
+
+    want = {d.get("source") for d in pool}
+    by_source = {d.get("source"): d for d in pool}
+    ranked = [by_source[d["source"]]
+              for d in knowledge.search(query, k=max(k * 50, 200))
+              if d.get("source") in want]
+    if ranked:
+        return ranked[:k]
+
     index = BM25().fit([d["text"] for d in pool])
     scores = _scores(index, query)
     order = sorted(range(len(pool)), key=lambda i: -scores[i])

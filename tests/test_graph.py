@@ -284,3 +284,65 @@ def test_a_walk_ends_in_passages_not_paraphrase(g):
         assert locators == {"geo#p1", "geo#p2", "geo#p3"}
         texts = [d["text"] for d in store if d["source"] in locators]
         assert any("Stockholm" in t for t in texts)
+
+
+# ── selectivity at a vocabulary size the toy graphs never reach ──────────────
+
+def _crowded(g, common: int = 200, total: int = 3000):
+    """
+    A graph whose node names are prose, the way an extracted one is.
+
+    Every test above builds a handful of nodes with distinctive names, which
+    is the shape that hid a real defect for weeks: the entry-point filter was
+    a *share of the vocabulary*, so it bit at three hundred nodes and let
+    thousands through at twenty thousand. Nothing here is exotic — it is only
+    large enough for the difference to exist.
+    """
+    edges = []
+    for i in range(total):
+        mark = "quarterly" if i < common else f"unit{i}"
+        edges.append({"s": f"{mark} report {i}", "p": "mentions",
+                      "o": f"figure {i}", "src": f"doc#{i}"})
+    g.add(edges)
+    return g
+
+
+def test_a_crowded_word_cannot_flood_the_entry_point(g):
+    _crowded(g)
+    # "quarterly" names two hundred nodes out of three thousand — under the
+    # old ceiling of a tenth of the vocabulary it passed as *distinguishing*
+    # and emptied all two hundred into the result.
+    hits = g.mentions("what did the quarterly report say")
+    assert len(hits) <= 32, f"entry point flooded: {len(hits)} entities"
+
+
+# There is deliberately no assertion here on how much of the graph the walk
+# reaches, though that is the quantity that actually mattered — 99 % of a real
+# corpus before the fix. Reach after one hop is a property of how densely the
+# corpus interconnects, and a synthetic graph cannot honestly reproduce it: on
+# the one built above the old code reaches 7 %, so the assertion would pass on
+# the defect it was written to catch. A test that green-lights broken code is
+# worse than no test. The seed count above is the part that can be checked
+# here; reach is checked on real corpora by the harness.
+
+
+def test_a_distinctive_name_still_wins_outright(g):
+    _crowded(g)
+    # Narrowing must not cost precision: a word carried by one node returns
+    # that node, ranked above the crowd rather than buried in it.
+    assert "unit2500 report 2500" in g.mentions("tell me about unit2500")
+
+
+def test_a_query_of_only_common_words_does_not_flood_either(g):
+    _crowded(g, common=2500, total=3000)
+    # Every word here is carried by most of the vocabulary, so nothing passes
+    # the ceiling and the fallback decides. Returning the fallback whole gave
+    # back 3 000 of 3 000 nodes — the same defect, one branch to the left.
+    hits = g.mentions("quarterly report")
+    assert 0 < len(hits) <= 32, f"fallback flooded: {len(hits)} entities"
+
+
+def test_the_entry_point_is_stable_across_runs(g):
+    _crowded(g)
+    q = "what did the quarterly report say"
+    assert g.mentions(q) == g.mentions(q)

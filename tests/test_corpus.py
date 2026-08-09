@@ -214,3 +214,96 @@ def test_widening_still_returns_passages(parts):
     c = Corpus(k, g, relations=("obsoletes",), communities=True)
     for d in c.search("Foo header", k=5):
         assert d["text"] in [p["text"] for p in PASSAGES]
+
+
+# ── the search path at a size the other tests never reach ────────────────────
+
+def _word(i: int, prefix: str) -> str:
+    """A letter-only token, so nothing leaks between the two vocabularies."""
+    out = ""
+    while True:
+        out = chr(ord("a") + i % 26) + out
+        i //= 26
+        if not i:
+            return prefix + out
+
+
+def _big(d: Path, docs: int = 1200):
+    """
+    A corpus and a graph over it, large enough for selectivity to exist.
+
+    Everything else in this file works at a handful of passages, which is the
+    scale at which a walk cannot fail to narrow. The defect this guards
+    against only appears higher up: on a real 21 569-node graph the entry
+    point once matched 3 350 entities and the walk reached 99 % of the
+    corpus, so `Corpus.search` returned what plain lexical search already
+    had, and the graph arm was indistinguishable from no graph at all.
+
+    The two vocabularies share no token, deliberately. Two earlier attempts
+    at this fixture failed because they did: passage text carrying the same
+    words as the node names means lexical ranking finds the passage on its
+    own, the walk adds nothing, and the test would have measured the fixture
+    rather than the code. Even a digit leaks — "director-7" stems to
+    `director` and `7`, and `7` matched "unit 7" in the text.
+    """
+    store = Knowledge(d / "big.db")
+    store.add([{"text": f"the {_word(i, 'topic')} programme was reviewed",
+                "source": f"p{i}"} for i in range(docs)])
+    g = Graph(d / "big.jsonl")
+    g.add([{"s": _word(i % 40, "chair"), "p": "oversees",
+            "o": _word(i, "topic"), "src": f"p{i}"} for i in range(docs)])
+    return store, g
+
+
+def test_the_graph_still_adds_something_on_a_large_corpus():
+    with tempfile.TemporaryDirectory() as d:
+        store, g = _big(Path(d))
+        c = Corpus(store, g, k=10)
+        q = f"programme reviewed by {_word(7, 'chair')}"
+        lexical = {x["source"] for x in store.search(q, k=10)}
+        both = {x["source"] for x in c.search(q)}
+        # If these are equal the graph is decorative, whatever it costs.
+        assert both != lexical
+        assert both >= lexical          # never *loses* a lexical hit
+
+
+def test_the_walk_gets_its_own_budget_not_the_leftovers():
+    with tempfile.TemporaryDirectory() as d:
+        store, g = _big(Path(d))
+        c = Corpus(store, g, k=10)
+        got = c.search(f"programme reviewed by {_word(7, 'chair')}")
+        # Lexical already fills k, so a hybrid capped at k can never show the
+        # graph contributing — the harness made exactly that mistake and read
+        # the resulting tie as "the graph adds nothing".
+        assert 10 < len(got) <= 20
+
+
+def test_the_walk_ranks_on_corpus_statistics_not_its_own_pool():
+    """
+    The invariant: who is eligible is the walk's decision, how they rank is the
+    corpus's.
+
+    Fitting a fresh index over the reached passages was the original design and
+    it is subtly wrong: a walk gathers a topically coherent neighbourhood, so
+    inside it the topic's own words appear nearly everywhere, their idf
+    collapses, and the terms the question is about stop discriminating. On 300
+    RFCs that cost eight points of recall — 0.426 against 0.515 on identical
+    candidates — and produced a conclusion about graphs that was really a
+    conclusion about one line.
+    """
+    with tempfile.TemporaryDirectory() as d:
+        store, g = _big(Path(d))
+        c = Corpus(store, g, k=10)
+        q = f"programme reviewed by {_word(7, 'chair')}"
+
+        got = [x["source"] for x in c.search(q)]
+        eligible = set(got)
+        # The store's own order over the same documents, taken from a ranking
+        # it computed against the whole corpus.
+        corpus_order = [x["source"] for x in store.search(q, k=2000)
+                        if x["source"] in eligible]
+        assert corpus_order, "the store ranked none of the walk's passages"
+        # Every passage the walk added must appear in the store's relative
+        # order, not in an order invented inside the neighbourhood.
+        walked = [s for s in got if s in corpus_order]
+        assert walked == [s for s in corpus_order if s in walked]
